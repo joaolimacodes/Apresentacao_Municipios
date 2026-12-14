@@ -4,97 +4,115 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Panorama Socioeconômico 2026 — Municípios do Paraná</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/700.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/600.css">
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; }
-  body { min-height: 100vh; background: #E6E7EC; color: #111827; font-family: 'Space Grotesk', Arial, sans-serif; padding: 24px; }
-  .wrap { max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  .mono { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
-  header { grid-column: 1 / -1; background: #111827; color: #F5F4EF; padding: 32px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
-  header h1 { margin: 12px 0 0; font-size: clamp(40px, 6vw, 88px); line-height: .9; letter-spacing: -.04em; text-transform: uppercase; }
-  header p { margin: 0; max-width: 420px; font-size: 18px; line-height: 1.4; opacity: .8; }
-  .card { display: flex; flex-direction: column; gap: 12px; }
-  .open { flex: 1; display: flex; flex-direction: column; gap: 28px; padding: 28px; min-height: 520px; background: var(--ink); color: var(--paper); text-decoration: none; position: relative; overflow: hidden; }
-  .open::after { content: ""; position: absolute; inset: 0; background: var(--cob); transform: scaleY(0); transform-origin: bottom; transition: transform .5s cubic-bezier(.77,0,.18,1); z-index: 0; }
-  .open > * { position: relative; z-index: 1; }
-  .open:hover::after, .open:focus-visible::after { transform: scaleY(1); }
-  .open:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
-  .top { display: flex; justify-content: space-between; align-items: flex-start; color: var(--sky); }
-  .mark { width: 28px; height: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; transition: transform .4s cubic-bezier(.34,1.56,.64,1); }
-  .mark i { background: currentColor; } .mark i:nth-child(2), .mark i:nth-child(3) { background: transparent; }
-  .open:hover .mark { transform: rotate(90deg); }
-  h2 { margin: 0; font-size: clamp(40px, 4.4vw, 68px); line-height: .88; letter-spacing: -.045em; text-transform: uppercase; }
-  dl { margin: auto 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  dl div { border-top: 1.5px solid color-mix(in srgb, var(--paper) 35%, transparent); padding-top: 10px; }
+  body { min-height: 100vh; background: #E9E5DB; color: #1B2566; font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; padding: clamp(24px, 4vw, 64px); position: relative; overflow-x: hidden; }
+  body::before { content: ""; position: absolute; left: 20%; top: -20vh; width: 70vw; height: 70vw; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(241,238,46,.55), rgba(240,218,124,.18) 60%, rgba(233,229,219,0) 90%); }
+  .wrap { position: relative; max-width: 1440px; margin: 0 auto; }
+  .label { font-weight: 600; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; padding-bottom: 24px; border-bottom: 1px solid #1B2566; }
+  h1 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(56px, 9vw, 150px); line-height: .86; letter-spacing: -.02em; margin: 14px 0 0; }
+  h1 em { font-style: italic; }
+  header p { margin: 0; max-width: 380px; font-size: 17px; line-height: 1.55; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 2.4vw, 40px); margin-top: 40px; }
+  .card { display: flex; flex-direction: column; }
+  .open { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 26px; padding: 28px 0 24px; border-top: 1px solid var(--ink); color: var(--ink); text-decoration: none; min-height: 480px; }
+  .open::before { content: ""; position: absolute; inset: 0 -18px; background: var(--sun); transform: scaleX(0); transform-origin: left; transition: transform .6s cubic-bezier(.77,0,.18,1); }
+  .open > * { position: relative; }
+  .open:hover::before, .open:focus-visible::before { transform: scaleX(1); }
+  .open { overflow: visible; outline: none; }
+  .open:focus-visible { box-shadow: inset 0 0 0 2px var(--ink); }
+  .bloom { position: absolute; right: -30%; top: -10%; width: 90%; aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(var(--rgb),.85), rgba(var(--rgb),.35) 45%, rgba(var(--rgb),0) 88%); transition: opacity .4s; }
+  .open:hover .bloom { opacity: 0; }
+  h2 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(48px, 5vw, 84px); line-height: .88; letter-spacing: -.02em; margin: 0; }
+  dl { margin: auto 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+  dl div { border-top: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); padding: 10px 0; }
   dl .hero { grid-column: 1 / -1; }
-  dt { opacity: .75; } dd { margin: 6px 0 0; font-weight: 700; font-size: 34px; letter-spacing: -.03em; text-transform: uppercase; }
-  dl .hero dd { font-size: 56px; color: var(--sky); transition: color .3s; }
-  .open:hover dl .hero dd { color: var(--paper); }
-  .cta { font-weight: 700; font-size: 20px; text-transform: uppercase; letter-spacing: -.01em; }
+  dd { margin: 6px 0 0; font-family: 'Instrument Serif', Georgia, serif; font-size: 38px; line-height: 1; letter-spacing: -.01em; }
+  dl .hero dd { font-size: 64px; }
+  .cta { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 28px; }
   .cta span { display: inline-block; transition: transform .3s cubic-bezier(.16,1,.3,1); }
   .open:hover .cta span { transform: translateX(8px); }
-  .pdfs { margin: 0; display: flex; gap: 8px; align-items: center; background: #F5F4EF; padding: 12px 16px; flex-wrap: wrap; }
-  .pdfs a { color: var(--ink); font-weight: 700; text-decoration: none; padding: 6px 10px; border: 1.5px solid var(--ink); font-size: 15px; }
-  .pdfs a:hover, .pdfs a:focus-visible { background: var(--ink); color: var(--paper); outline: none; }
-  footer { grid-column: 1 / -1; background: #F5F4EF; padding: 16px 20px; font-size: 15px; line-height: 1.5; }
-  @keyframes reveal { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
-  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
-  header, .card { animation: reveal .7s cubic-bezier(.77,0,.18,1) both; animation-delay: calc(var(--i, -1) * 90ms + 150ms); }
-  .open > * { animation: rise .6s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(var(--i, 0) * 90ms + 550ms); }
-  @media (max-width: 960px) { .wrap { grid-template-columns: 1fr; } .open { min-height: 0; } }
-  @media (prefers-reduced-motion: reduce) { *, *::after { animation: none !important; transition: none !important; } }
+  .more { margin: 0; padding-top: 14px; border-top: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; color: var(--ink); }
+  .more a { color: var(--ink); font-size: 15px; text-underline-offset: 3px; }
+  .more a:hover { text-decoration-thickness: 2px; }
+  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid #1B2566; font-size: 14px; }
+  @keyframes up { from { opacity: 0; transform: translateY(24px); } }
+  @keyframes line { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  header, footer { animation: up .9s cubic-bezier(.16,1,.3,1) both; }
+  .card { animation: line .8s cubic-bezier(.77,0,.18,1) both; animation-delay: calc(var(--i) * 110ms + 250ms); }
+  .open > *:not(.bloom) { animation: up .7s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(var(--i) * 110ms + 650ms); }
+  @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } .open { min-height: 0; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
 <main class="wrap">
   <header>
-    <div><span class="mono" style="color:#9CA3AF">Edição 2026 · Paraná</span><h1>Panorama<br>socioeconômico</h1></div>
+    <div><span class="label">Edição 2026 · Paraná</span><h1>Panorama<br><em>socioeconômico</em></h1></div>
     <p>Indicadores, base produtiva e oportunidades de investimento de três municípios paranaenses. Escolha uma apresentação.</p>
   </header>
-
-  <article class="card" style="--ink:#0F2A1D;--cob:#1E7046;--sky:#9FD1A9;--paper:#F4F5EF;--i:0">
+  <section class="grid">
+  <article class="card" style="--sun:#F1EE2E;--rgb:241,238,46;--ink:#1B2566;--i:0">
     <a class="open" href="apresentacoes/santa-maria-do-oeste.html" aria-label="Abrir a apresentação de Santa Maria do Oeste">
-      <div class="top"><span class="mono">01 · Região Central do Paraná</span><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <span class="bloom" aria-hidden="true"></span>
+      <span class="label">01 · Região Central do Paraná</span>
       <h2>Santa Maria<br>do Oeste</h2>
       <dl>
-        <div><dt class="mono">Habitantes · 2026</dt><dd>9.786</dd></div>
-        <div><dt class="mono">PIB municipal · 2023</dt><dd>R$ 353 mi</dd></div>
-        <div class="hero"><dt class="mono">Valor adicionado · vem da agropecuária</dt><dd>52,2%</dd></div>
+        <div><dt class="label">Habitantes · 2026</dt><dd>9.786</dd></div>
+        <div><dt class="label">PIB municipal · 2023</dt><dd>R$ 353 mi</dd></div>
+        <div class="hero"><dt class="label">Valor adicionado · vem da agropecuária</dt><dd>52,2%</dd></div>
       </dl>
       <span class="cta">Abrir apresentação <span aria-hidden="true">→</span></span>
     </a>
-    <p class="pdfs"><span class="mono">PDF</span><a href="pdf/santa-maria-do-oeste-a4-paisagem.pdf">A4 paisagem</a><a href="pdf/santa-maria-do-oeste-a4-vertical.pdf">A4 vertical</a></p>
+    <p class="more"><span class="label">Outros formatos</span>
+      <a href="apresentacoes/neo-grid/santa-maria-do-oeste.html">Versão Neo Grid</a>
+      <a href="pdf/santa-maria-do-oeste-a4-paisagem.pdf">PDF A4 paisagem</a>
+      <a href="pdf/santa-maria-do-oeste-a4-vertical.pdf">PDF A4 vertical</a></p>
   </article>
-  <article class="card" style="--ink:#0E1B3D;--cob:#2340B8;--sky:#8FB0E8;--paper:#F5F4EF;--i:1">
+  <article class="card" style="--sun:#8CC4F2;--rgb:140,196,242;--ink:#122A5E;--i:1">
     <a class="open" href="apresentacoes/ortigueira.html" aria-label="Abrir a apresentação de Ortigueira">
-      <div class="top"><span class="mono">02 · Campos Gerais · Paraná</span><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <span class="bloom" aria-hidden="true"></span>
+      <span class="label">02 · Campos Gerais · Paraná</span>
       <h2>Ortigueira</h2>
       <dl>
-        <div><dt class="mono">Habitantes · 2026</dt><dd>24.808</dd></div>
-        <div><dt class="mono">PIB municipal · 2023</dt><dd>R$ 3,6 bi</dd></div>
-        <div class="hero"><dt class="mono">PIB per capita · do Paraná</dt><dd>4º</dd></div>
+        <div><dt class="label">Habitantes · 2026</dt><dd>24.808</dd></div>
+        <div><dt class="label">PIB municipal · 2023</dt><dd>R$ 3,6 bi</dd></div>
+        <div class="hero"><dt class="label">PIB per capita · do Paraná</dt><dd>4º</dd></div>
       </dl>
       <span class="cta">Abrir apresentação <span aria-hidden="true">→</span></span>
     </a>
-    <p class="pdfs"><span class="mono">PDF</span><a href="pdf/ortigueira-a4-paisagem.pdf">A4 paisagem</a><a href="pdf/ortigueira-a4-vertical.pdf">A4 vertical</a></p>
+    <p class="more"><span class="label">Outros formatos</span>
+      <a href="apresentacoes/neo-grid/ortigueira.html">Versão Neo Grid</a>
+      <a href="pdf/ortigueira-a4-paisagem.pdf">PDF A4 paisagem</a>
+      <a href="pdf/ortigueira-a4-vertical.pdf">PDF A4 vertical</a></p>
   </article>
-  <article class="card" style="--ink:#3A1606;--cob:#B13A0A;--sky:#F5B07A;--paper:#F7F3ED;--i:2">
+  <article class="card" style="--sun:#F5A048;--rgb:245,160,72;--ink:#3A1A0C;--i:2">
     <a class="open" href="apresentacoes/rio-branco-do-sul.html" aria-label="Abrir a apresentação de Rio Branco do Sul">
-      <div class="top"><span class="mono">03 · Região Metropolitana de Curitiba</span><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <span class="bloom" aria-hidden="true"></span>
+      <span class="label">03 · Região Metropolitana de Curitiba</span>
       <h2>Rio Branco<br>do Sul</h2>
       <dl>
-        <div><dt class="mono">Habitantes · 2026</dt><dd>40.745</dd></div>
-        <div><dt class="mono">PIB municipal · 2023</dt><dd>R$ 1,9 bi</dd></div>
-        <div class="hero"><dt class="mono">Novos empregos · formais em 2026</dt><dd>+502</dd></div>
+        <div><dt class="label">Habitantes · 2026</dt><dd>40.745</dd></div>
+        <div><dt class="label">PIB municipal · 2023</dt><dd>R$ 1,9 bi</dd></div>
+        <div class="hero"><dt class="label">Novos empregos · formais em 2026</dt><dd>+502</dd></div>
       </dl>
       <span class="cta">Abrir apresentação <span aria-hidden="true">→</span></span>
     </a>
-    <p class="pdfs"><span class="mono">PDF</span><a href="pdf/rio-branco-do-sul-a4-paisagem.pdf">A4 paisagem</a><a href="pdf/rio-branco-do-sul-a4-vertical.pdf">A4 vertical</a></p>
+    <p class="more"><span class="label">Outros formatos</span>
+      <a href="apresentacoes/neo-grid/rio-branco-do-sul.html">Versão Neo Grid</a>
+      <a href="pdf/rio-branco-do-sul-a4-paisagem.pdf">PDF A4 paisagem</a>
+      <a href="pdf/rio-branco-do-sul-a4-vertical.pdf">PDF A4 vertical</a></p>
   </article>
-  <footer class="mono">Navegação nas apresentações: setas, rolagem, clique ou toque · G = visão geral · F = tela cheia</footer>
+  </section>
+  <footer class="label">Nas apresentações: setas, rolagem, clique ou toque · G visão geral · F tela cheia</footer>
 </main>
 </body>
 </html>

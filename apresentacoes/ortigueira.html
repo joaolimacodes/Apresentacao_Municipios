@@ -1,181 +1,253 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Panorama Socioeconômico 2026 — Ortigueira</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/500.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/700.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/500.css">
-<style>:root{--ink:#0E1B3D;--cob:#2340B8;--sky:#8FB0E8;--paper:#F5F4EF;--bg:#E6E7EC;--stage:#0A1022}
-/* Panorama Socioeconômico 2026 — sistema Neo Grid
-   Cores por município: --ink (base escura) · --cob (tom forte) · --sky (tom claro) · --paper · --bg · --stage
-   Space Grotesk (display e texto) · JetBrains Mono (rótulos) */
-:root { --ease: cubic-bezier(.16,1,.3,1); }
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/400-italic.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/600.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
+<style>/* Panorama 2026 — sistema Biennale Yellow (cor de destaque por município: --sun, --sun-rgb, --haze-rgb, --ink, --ember-rgb)
+   Papel #E9E5DB · Papel fundo #DCD6C4 · Sol #F1EE2E · Sol suave #F8F39B · Névoa #F0DA7C · Tinta #1B2566 · Brasa #E26B4A
+   Instrument Serif (display, números de destaque) · Archivo (texto e rótulos) · JetBrains Mono (datas, dados, paginação) */
+:root { --paper: #E9E5DB; --paper-deep: #DCD6C4; --sun: #F1EE2E; --sun-rgb: 241,238,46; --haze-rgb: 240,218,124; --ink: #1B2566; --ember-rgb: 226,107,74; --stage: #14193F;
+  --serif: 'Instrument Serif', Georgia, serif; --sans: 'Archivo', 'Helvetica Neue', Arial, sans-serif; --mono: 'JetBrains Mono', ui-monospace, monospace; }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: var(--stage); overflow: hidden; }
-h1, h2, h3, p, ul { margin: 0; } ul { padding: 0; list-style: none; }
+h1, h2, h3, p, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
 
-/* ---------- palco fixo 1920×1080 ---------- */
 .stage { position: fixed; left: 50%; top: 50%; width: 1920px; height: 1080px; }
-.slide { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); color: var(--ink);
-  font-family: 'Space Grotesk', Arial, sans-serif; opacity: 0; visibility: hidden;
-  transition: opacity .5s ease, visibility 0s linear .5s; }
-.slide.is-active { opacity: 1; visibility: visible; transition: opacity .5s ease, visibility 0s; }
-.frame { position: absolute; inset: 40px; display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: repeat(8, 1fr); gap: 12px; }
+.slide { position: absolute; inset: 0; overflow: hidden; background: var(--paper); color: var(--ink); font-family: var(--sans); visibility: hidden; }
+.slide.is-active { visibility: visible; }
 
-/* ---------- painéis ---------- */
-.p { position: relative; overflow: hidden; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; background: var(--paper); color: var(--ink); min-width: 0; min-height: 0; }
-.p.ink { background: var(--ink); color: var(--paper); }
-.p.cob { background: var(--cob); color: var(--paper); }
-.p.sky { background: var(--sky); color: var(--ink); }
-.p.head { flex-direction: row; align-items: center; padding: 0 32px; }
-.p.src { justify-content: center; padding: 0 28px; }
-.ptop { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
-.mark { position: absolute; right: 28px; top: 28px; width: 36px; height: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
-.mark i { background: currentColor; } .mark i:nth-child(2), .mark i:nth-child(3) { background: transparent; }
+/* ---------- atmosfera ---------- */
+.bloom { position: absolute; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(var(--sun-rgb),.92) 0%, rgba(var(--sun-rgb),.6) 36%, rgba(var(--haze-rgb),.2) 62%, rgba(var(--haze-rgb),0) 88%); }
+.ember { position: absolute; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, rgba(var(--ember-rgb),.2) 0%, rgba(var(--ember-rgb),.08) 50%, rgba(var(--ember-rgb),0) 100%); }
+.tiles { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(8, 1fr); pointer-events: none; }
+.tile { background: var(--sun); }
+.panel { position: absolute; background: var(--sun); }
+.content { position: absolute; inset: 0; padding: 88px 96px 96px; }
 
 /* ---------- tipografia ---------- */
-.mono { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; letter-spacing: .08em; text-transform: uppercase; line-height: 1.3; }
-.mono-s { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 20px; letter-spacing: .06em; text-transform: uppercase; line-height: 1.35; opacity: .8; }
-.soft { opacity: .75; }
-.sky-t { color: var(--sky); }
-.t-cover { font-weight: 700; font-size: 168px; line-height: .86; letter-spacing: -.045em; text-transform: uppercase; }
-.t-display { font-weight: 700; font-size: 132px; line-height: .88; letter-spacing: -.04em; text-transform: uppercase; }
-.t-title { font-weight: 700; font-size: 76px; line-height: 1; letter-spacing: -.03em; text-transform: uppercase; white-space: nowrap; }
-.t-sub { font-weight: 700; font-size: 56px; line-height: .95; letter-spacing: -.025em; text-transform: uppercase; }
-.t-card { font-weight: 700; font-size: 36px; line-height: 1; letter-spacing: -.015em; text-transform: uppercase; }
-.t-h3 { font-weight: 700; font-size: 28px; line-height: 1.08; letter-spacing: -.01em; text-transform: uppercase; }
-.t-h3.big { font-size: 34px; }
-.t-num { font-weight: 700; line-height: .9; letter-spacing: -.04em; text-transform: uppercase; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.t-ord { font-weight: 700; font-size: 340px; line-height: 1; letter-spacing: -.06em; }
-.t-ax { font-weight: 700; font-size: 64px; line-height: .85; letter-spacing: -.04em; }
-.t-lead { font-size: 32px; line-height: 1.38; font-weight: 400; }
-.t-body { font-size: 26px; line-height: 1.38; font-weight: 400; }
-.t-small { font-size: 23px; line-height: 1.38; font-weight: 400; }
-.t-imp { font-weight: 700; font-size: 40px; letter-spacing: -.02em; text-transform: uppercase; text-align: right; line-height: 1; }
-.head .t-title { flex: 1; }
+.label { font-family: var(--sans); font-weight: 600; font-size: 20px; letter-spacing: .2em; text-transform: uppercase; line-height: 1.3; }
+.mono { font-family: var(--mono); font-size: 20px; letter-spacing: .04em; line-height: 1.4; }
+.display { font-family: var(--serif); font-weight: 400; font-size: 240px; line-height: .86; letter-spacing: -.018em; }
+.display-md { font-family: var(--serif); font-weight: 400; font-size: 176px; line-height: .86; letter-spacing: -.018em; }
+.headline { font-family: var(--serif); font-weight: 400; font-size: 88px; line-height: 1.02; letter-spacing: -.008em; }
+.headline-sm { font-family: var(--serif); font-weight: 400; font-size: 56px; line-height: 1; letter-spacing: -.005em; }
+.it { font-style: italic; }
+.jumbo { font-family: var(--serif); font-weight: 400; font-size: 640px; line-height: .84; letter-spacing: -.04em; }
+.num-lg { font-family: var(--serif); font-weight: 400; font-size: 200px; line-height: .88; letter-spacing: -.035em; white-space: nowrap; }
+.num-md { font-family: var(--serif); font-weight: 400; font-size: 120px; line-height: .9; letter-spacing: -.02em; white-space: nowrap; }
+.num-sm { font-family: var(--serif); font-weight: 400; font-size: 76px; line-height: .95; letter-spacing: -.015em; white-space: nowrap; }
+.lede { font-size: 30px; line-height: 1.5; }
+.body { font-size: 25px; line-height: 1.5; }
+.body-sm { font-size: 22px; line-height: 1.5; }
+.m { overflow: hidden; padding-bottom: .06em; }
 
 /* ---------- componentes ---------- */
-.pagenum { position: absolute; left: 40px; bottom: 2px; margin: 0; padding: 5px 12px; font-family: 'JetBrains Mono', monospace; font-size: 22px; line-height: 1.2; letter-spacing: .04em; z-index: 2; }
-.pagenum.paper { background: var(--paper); color: var(--ink); }
-.pagenum.ink { background: var(--ink); color: var(--paper); }
-.li { display: flex; gap: 14px; font-size: 24px; line-height: 1.3; padding: 10px 0; border-top: 1.5px solid color-mix(in srgb, var(--paper) 35%, transparent); }
-.li span { font-family: 'JetBrains Mono', monospace; opacity: .7; }
-.bars { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; align-items: end; margin-top: 18px; min-height: 0; }
-.bar-col { display: flex; flex-direction: column; gap: 12px; height: 100%; min-height: 0; }
-.p.top { justify-content: flex-start; }
-.rows { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; }
-.bar-v { font-size: 56px; }
-.bar-track { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; border-bottom: 2px solid color-mix(in srgb, var(--paper) 60%, transparent); min-height: 0; }
-.bar { width: 100%; }
-.bar.b1 { background: var(--sky); } .bar.b2 { background: var(--paper); }
-.buls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; height: 100%; }
-.bul { display: flex; flex-direction: column; gap: 14px; border-top: 1.5px solid var(--ink); padding-top: 18px; }
-.tbl { justify-content: flex-start; padding: 28px 32px; }
-.th, .tr { display: grid; grid-template-columns: 70px 1fr 340px; gap: 20px; align-items: center; }
-.th { padding-bottom: 12px; border-bottom: 1.5px solid var(--ink); }
-.tr { padding: 14px 0; border-bottom: 1.5px solid var(--ink); }
-.tr .t-body { font-size: 28px; } .tr .t-imp { font-size: 46px; }
-.nx { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
-.arrow { flex: none; }
-.fact { display: flex; gap: 10px; height: 100%; flex-direction: column; justify-content: center; }
-.fact.row { flex-direction: row; align-items: center; justify-content: flex-start; gap: 24px; }
-.tr .t-imp.word { font-size: 30px; line-height: 1.05; }
-.p.f1 { padding: 16px 28px; }
-.refs li { font-size: 22px; line-height: 1.32; padding: 6px 0; border-top: 1.5px solid color-mix(in srgb, var(--ink) 25%, transparent); }
-.refs li:first-child { margin-top: 14px; }
+.pagenum { position: absolute; right: 48px; bottom: 36px; font-family: var(--mono); font-size: 18px; letter-spacing: .08em; opacity: .75; z-index: 3; }
+.rule { height: 1px; background: var(--ink); transform-origin: left; }
+.rule.soft { background: color-mix(in srgb, var(--ink) 20%, transparent); }
+.topband { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; padding-bottom: 22px; }
+.rail { position: absolute; left: 54px; top: 540px; transform-origin: 0 0; transform: rotate(-90deg) translateX(-50%); font-family: var(--sans); font-weight: 600; font-size: 18px; letter-spacing: .32em; text-transform: uppercase; white-space: nowrap; }
+.footband { display: grid; gap: 44px; }
+.fcell { border-top: 1px solid var(--ink); padding-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+.strand { display: grid; grid-template-columns: 76px 1fr; gap: 24px; padding: 20px 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); }
+.strand-num { font-family: var(--serif); font-size: 44px; line-height: 1; }
+.strand-title { font-family: var(--serif); font-size: 40px; line-height: 1.05; }
+.ledger { display: grid; gap: 28px; align-items: baseline; padding: 15px 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); }
+.ledger-title { font-family: var(--serif); font-size: 36px; line-height: 1.1; }
+.val { font-family: var(--serif); font-size: 52px; line-height: 1; letter-spacing: -.01em; text-align: right; white-space: nowrap; }
+.bar { height: 22px; background: var(--ink); transform-origin: left; }
+.bar.lit { background: var(--sun); border: 1px solid var(--ink); }
+.chartrow { display: grid; grid-template-columns: 240px 1fr 120px; gap: 24px; align-items: center; padding: 16px 0; }
 
-/* ---------- movimento ---------- */
-@keyframes a-panel { from { opacity: 0; transform: translateY(36px) scale(.97); } }
-@keyframes a-mask { from { transform: translateY(105%); } }
-@keyframes a-rise { from { opacity: 0; transform: translateY(26px); } }
-@keyframes a-pop { from { opacity: 0; transform: scale(.55); } }
-@keyframes a-growy { from { transform: scaleY(0); } }
-.m { overflow: hidden; }
-.is-active .a-panel { animation: a-panel 800ms var(--ease) both; animation-delay: calc(var(--d, 0) * 1ms); }
-.is-active .a-mask { animation: a-mask 950ms cubic-bezier(.7,0,.2,1) both; animation-delay: calc(var(--d, 0) * 1ms); }
-.is-active .a-rise { animation: a-rise 700ms var(--ease) both; animation-delay: calc(var(--d, 0) * 1ms); }
-.is-active .a-pop { animation: a-pop 900ms var(--ease) both; animation-delay: calc(var(--d, 0) * 1ms); }
-.is-active .a-growy { transform-origin: bottom; animation: a-growy 1100ms var(--ease) both; animation-delay: calc(var(--d, 0) * 1ms); }
-@media (prefers-reduced-motion: reduce) { .slide *, .slide { animation: none !important; transition: none !important; } }
-
-/* ---------- controles e visão geral ---------- */
+/* ---------- controles (fora do palco) ---------- */
 .ctl { position: fixed; right: 16px; bottom: 16px; z-index: 10; display: flex; gap: 8px; opacity: 0; transition: opacity .3s; }
 body:hover .ctl, .ctl:focus-within { opacity: 1; }
-.ctl button { font: 500 13px/1 'Space Grotesk', system-ui, sans-serif; color: #E9ECF5; background: color-mix(in srgb, var(--stage) 85%, transparent); border: 1px solid rgba(255,255,255,.18); padding: 9px 12px; cursor: pointer; }
-.ctl button:hover { background: var(--cob); } .ctl button:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
-.progress { position: fixed; left: 0; bottom: 0; height: 4px; background: var(--sky); z-index: 10; transition: width .5s var(--ease); }
+.ctl button, .ctl a { font: 500 13px/1 var(--mono); color: var(--paper); background: color-mix(in srgb, var(--stage) 88%, transparent); border: 1px solid rgba(233,229,219,.25); padding: 9px 12px; cursor: pointer; text-decoration: none; }
+.ctl button:hover, .ctl a:hover { background: var(--ink); } .ctl button:focus-visible, .ctl a:focus-visible { outline: 2px solid var(--sun); outline-offset: 2px; }
+.hint { position: fixed; left: 16px; bottom: 14px; font: 12px var(--mono); color: var(--paper); opacity: .4; z-index: 10; }
 .overview { position: fixed; inset: 0; overflow: auto; padding: 40px; display: none; grid-template-columns: repeat(auto-fill, minmax(384px, 1fr)); gap: 20px; background: var(--stage); z-index: 5; align-content: start; }
-body.grid .overview { display: grid; } body.grid .stage, body.grid .progress { display: none; }
-.thumb { aspect-ratio: 16 / 9; position: relative; overflow: hidden; cursor: pointer; outline: 1px solid rgba(255,255,255,.12); }
-.thumb:hover, .thumb:focus-visible { outline: 3px solid var(--sky); }
-.thumb .slide { opacity: 1; visibility: visible; transform-origin: 0 0; transition: none; }
-@media print {
-  html, body { overflow: visible; background: none; } .ctl, .progress, .overview { display: none !important; }
-  .stage { position: static; transform: none !important; } .slide { position: relative; opacity: 1; visibility: visible; page-break-after: always; }
-  @page { size: 1920px 1080px; margin: 0; }
-}
-.ctl a { font: 500 13px/1 'Space Grotesk', system-ui, sans-serif; color: #E9ECF5; background: color-mix(in srgb, var(--stage) 85%, transparent); border: 1px solid rgba(255,255,255,.18); padding: 9px 12px; text-decoration: none; }
-.ctl a:hover { background: var(--cob); } .ctl a:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+body.grid .overview { display: grid; } body.grid .stage, body.grid .hint { display: none; }
+.thumb { aspect-ratio: 16 / 9; position: relative; overflow: hidden; cursor: pointer; outline: 1px solid rgba(233,229,219,.15); }
+.thumb:hover, .thumb:focus-visible { outline: 3px solid var(--sun); }
+.thumb .slide { visibility: visible; transform-origin: 0 0; }
+.wipe { position: absolute; inset: 0; background: var(--sun); z-index: 6; pointer-events: none; }
+.flip-clone { position: absolute; z-index: 6; background: var(--sun); pointer-events: none; }
+.w { display: inline-block; white-space: nowrap; } .c { display: inline-block; }
+@media (prefers-reduced-motion: reduce) { .slide * { animation: none !important; transition: none !important; } }
 
-/* ================= Motor de motion (Santa Maria do Oeste) =================
-   As entradas são coreografadas em JS (Web Animations API); aqui ficam só os
-   estados de apoio. Sem JS, cada slide aparece no estado final, sem animação. */
-.motion-pro .slide { transition: none; }
-.motion-pro .is-active .a-panel, .motion-pro .is-active .a-mask, .motion-pro .is-active .a-rise,
-.motion-pro .is-active .a-pop, .motion-pro .is-active .a-growy { animation: none; }
-.motion-pro .bar { transform-origin: bottom; }
-.motion-pro .w { display: inline-block; white-space: nowrap; }
-.motion-pro .c { display: inline-block; }
-/* odômetro do número da seção */
-.motion-pro .odo { display: inline-flex; height: 1em; overflow: hidden; line-height: 1; }
-.motion-pro .odo-col { display: flex; flex-direction: column; }
-.motion-pro .odo-col span { display: block; height: 1em; line-height: 1; }
-/* persiana de 12 colunas (mesmas colunas da grade) usada na entrada das seções */
-.shutter { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(12, 1fr); pointer-events: none; z-index: 5; }
-.shutter i { background: var(--cob); transform: scaleY(0); }
-.shutter i:nth-child(even) { background: var(--ink); }
-/* bloco que viaja no "match cut" entre a tabela de projetos e o destaque */
-.flip-clone { position: absolute; z-index: 6; margin: 0; box-sizing: border-box; pointer-events: none; }
-/* barra de progresso dividida por seção */
-.secbar { position: fixed; left: 0; right: 0; bottom: 0; height: 4px; display: flex; gap: 3px; z-index: 10; }
-.secbar b { position: relative; flex: var(--n); background: color-mix(in srgb, var(--paper) 18%, transparent); overflow: hidden; }
-.secbar b i { position: absolute; inset: 0; background: var(--sky); transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform .6s cubic-bezier(.16,1,.3,1); }
-body.motion-pro .progress { display: none; }
-body.grid .secbar { display: none; }
-</style></head>
-<body class="motion-pro">
-<main class="stage" aria-label="Apresentação: Panorama Socioeconômico 2026 — Ortigueira"><section class="slide" data-kind="cover" data-sec="0" data-label="Capa" aria-label="Capa"><div class="frame"><div class="p ink a-panel" style="grid-column:1 / span 8;grid-row:1 / span 5;--d:0"><p class="mono sky-t">Panorama socioeconômico · Edição 2026</p><div><div class="m"><h1 class="t-cover a-mask" style="--d:250">Ortigueira</h1></div></div></div><div class="p cob a-panel" style="grid-column:9 / span 4;grid-row:1 / span 3;--d:120"><div class="mark"><i></i><i></i><i></i><i></i></div><p class="mono">PIB per capita</p><div><p class="t-num" style="font-size:170px" data-count="4.0" data-dec="0" data-pre="" data-suf="º">4º</p><p class="t-body">do Paraná</p></div></div><div class="p  a-panel" style="grid-column:9 / span 4;grid-row:4 / span 2;--d:200"><p class="mono">Klabin</p><div><p class="t-num" style="font-size:88px" data-count="21.0" data-dec="0" data-pre="R$ " data-suf=" bi">R$ 21 bi</p><p class="t-small">investidos no município</p></div></div><div class="p  a-panel" style="grid-column:1 / span 3;grid-row:6 / span 3;--d:280"><p class="mono">Habitantes · 2026</p><p class="t-num" style="font-size:96px" data-count="24808.0" data-dec="0" data-pre="" data-suf="">24.808</p></div><div class="p  a-panel" style="grid-column:4 / span 3;grid-row:6 / span 3;--d:340"><p class="mono">PIB municipal · 2023</p><p class="t-num" style="font-size:73px" data-count="3.6" data-dec="1" data-pre="R$ " data-suf=" bi">R$ 3,6 bi</p></div><div class="p sky a-panel" style="grid-column:7 / span 6;grid-row:6 / span 3;--d:400"><div class="mark"><i></i><i></i><i></i><i></i></div><p class="mono">Campos Gerais · Paraná</p><div><p class="t-body">Indicadores econômicos, perfil produtivo e oportunidades de investimento da maior economia por habitante dos Campos Gerais, sede do maior complexo de celulose e papel do Paraná.</p><p class="mono-s" style="margin-top:14px">Fonte: IBGE · Ipardes · Klabin · Governo do Paraná · Edição 2026</p></div></div></div><p class="pagenum ink">01 / 14</p></section><section class="slide" data-kind="divider" data-sec="1" data-label="Seção 01 · Indicadores" aria-label="Seção 01 · Indicadores"><div class="frame"><div class="p sky a-panel" style="grid-column:1 / span 5;grid-row:1 / span 8;--d:0"><p class="mono">Seção</p><p class="t-ord a-pop" style="--d:150">01</p></div><div class="p ink a-panel" style="grid-column:6 / span 7;grid-row:1 / span 5;--d:100"><div class="mark"><i></i><i></i><i></i><i></i></div><p class="mono sky-t">Seção 01 / 04</p><div><div class="m"><h2 class="t-display a-mask" style="--d:250">Indicadores</h2></div><p class="t-body soft" style="margin-top:18px">Perfil geral e econômico · Ortigueira</p></div></div><div class="p  a-panel" style="grid-column:6 / span 4;grid-row:6 / span 3;--d:250"><p class="mono">PIB municipal · 2023</p><p class="t-num" style="font-size:100px" data-count="3.6" data-dec="1" data-pre="R$ " data-suf=" bi">R$ 3,6 bi</p></div><div class="p cob a-panel" style="grid-column:10 / span 3;grid-row:6 / span 3;--d:320"><p class="mono">Nesta seção</p><div><p class="li a-rise" style="--d:500"><span>01</span>População e território</p><p class="li a-rise" style="--d:570"><span>02</span>Indicadores econômicos</p><p class="li a-rise" style="--d:640"><span>03</span>Emprego e estrutura produtiva</p></div></div></div><p class="pagenum ink">02 / 14</p></section><section class="slide" data-kind="content" data-sec="1" data-label="Perfil geral e econômico" aria-label="Perfil geral e econômico"><div class="frame"><div class="p ink head a-panel" style="grid-column:1 / span 12;grid-row:1;--d:0"><div class="m" style="flex:1"><h2 class="t-title a-mask" style="--d:80;font-size:76px">Perfil geral e econômico</h2></div><p class="mono soft">01 / 04 · Indicadores</p></div><div class="p cob a-panel" style="grid-column:1 / span 4;grid-row:2 / span 7;--d:120"><div class="mark"><i></i><i></i><i></i><i></i></div><p class="mono">População e território</p><div><p class="t-num" style="font-size:152px" data-count="24808.0" data-dec="0" data-pre="" data-suf="">24.808</p><p class="mono" style="margin-top:8px">habitantes · estimativa IBGE 2026</p></div><p class="t-body">2.431 km² de território, um dos maiores do Paraná. Maior economia por habitante entre os 19 municípios da AMCG, que somam R$ 56,14 bi de PIB (2023).</p><p class="mono" style="opacity:.85">Região imediata de Telêmaco Borba · AMCG</p></div><div class="p  a-panel" style="grid-column:5 / span 4;grid-row:2 / span 2;--d:220"><p class="mono">PIB total · 2023</p><div><p class="t-num" style="font-size:76px" data-count="3.6" data-dec="1" data-pre="R$ " data-suf=" bi">R$ 3,6 bi</p></div></div><div class="p  a-panel" style="grid-column:9 / span 4;grid-row:2 / span 2;--d:280"><p class="mono">PIB per capita · 2023</p><div><p class="t-num" style="font-size:76px" data-count="148490.0" data-dec="0" data-pre="R$ " data-suf="">R$ 148.490</p><p class="t-small">4º do Paraná</p></div></div><div class="p  a-panel" style="grid-column:5 / span 4;grid-row:4 / span 2;--d:340"><p class="mono">Crescimento do PIB</p><div><p class="t-num" style="font-size:76px" data-count="31.75" data-dec="2" data-pre="+" data-suf="%">+31,75%</p><p class="t-small">2021–2023</p></div></div><div class="p  a-panel" style="grid-column:9 / span 4;grid-row:4 / span 2;--d:400"><p class="mono">Receitas municipais · 2025</p><div><p class="t-num" style="font-size:76px" data-count="309.6" data-dec="1" data-pre="R$ " data-suf=" mi">R$ 309,6 mi</p></div></div><div class="p  a-panel" style="grid-column:5 / span 4;grid-row:6 / span 2;--d:460"><p class="mono">Exportações · 2025</p><div><p class="t-num" style="font-size:76px" data-count="773.2" data-dec="1" data-pre="US$ " data-suf=" mi">US$ 773,2 mi</p></div></div><div class="p  a-panel" style="grid-column:9 / span 4;grid-row:6 / span 2;--d:520"><p class="mono">IPDM Ipardes · 2022</p><div><p class="t-num" style="font-size:76px" data-count="0.776" data-dec="4" data-pre="" data-suf="">0,7760</p><p class="t-small">2º do Paraná</p></div></div><div class="p paper src a-panel" style="grid-column:5 / span 8;grid-row:8;--d:600"><p class="mono-s">Fonte: IBGE – PIB dos Municípios 2023 · Ipardes · SICONFI · Comex Stat · MTE/Novo Caged</p></div></div><p class="pagenum paper">03 / 14</p></section><section class="slide" data-kind="content" data-sec="1" data-label="Emprego e estrutura produtiva" aria-label="Emprego e estrutura produtiva"><div class="frame"><div class="p ink head a-panel" style="grid-column:1 / span 12;grid-row:1;--d:0"><div class="m" style="flex:1"><h2 class="t-title a-mask" style="--d:80;font-size:75px">Emprego e estrutura produtiva</h2></div><p class="mono soft">01 / 04 · Indicadores</p></div><div class="p ink a-panel" style="grid-column:1 / span 8;grid-row:2 / span 4;--d:100"><p class="mono sky-t">Composição do valor adicionado · 2023</p><div class="bars"><div class="bar-col"><div class="bar-track"><p class="t-num bar-v" data-count="63.3" data-dec="1" data-pre="" data-suf="%">63,3%</p><div class="bar b1 a-growy" style="height:78.0%;--d:400"></div></div><p class="mono">Indústria</p></div><div class="bar-col"><div class="bar-track"><p class="t-num bar-v" data-count="17.4" data-dec="1" data-pre="" data-suf="%">17,4%</p><div class="bar b2 a-growy" style="height:21.4%;--d:520"></div></div><p class="mono">Serviços</p></div><div class="bar-col"><div class="bar-track"><p class="t-num bar-v" data-count="14.1" data-dec="1" data-pre="" data-suf="%">14,1%</p><div class="bar b2 a-growy" style="height:17.4%;--d:640"></div></div><p class="mono">Agropecuária</p></div><div class="bar-col"><div class="bar-track"><p class="t-num bar-v" data-count="5.2" data-dec="1" data-pre="" data-suf="%">5,2%</p><div class="bar b2 a-growy" style="height:6.4%;--d:760"></div></div><p class="mono">Adm. pública</p></div></div></div><div class="p sky a-panel" style="grid-column:9 / span 4;grid-row:2 / span 4;--d:200"><div class="mark"><i></i><i></i><i></i><i></i></div><p class="mono">Novos empregos formais</p><div><p class="t-num" style="font-size:156px" data-count="105.0" data-dec="0" data-pre="+" data-suf="">+105</p><p class="t-body">novos empregos formais em jan–out/2026</p></div></div><div class="p  a-panel" style="grid-column:1 / span 8;grid-row:6 / span 3;--d:300"><div class="buls"><div class="bul a-rise" style="--d:650"><p class="t-card">Indústria</p><p class="t-small">responde por 63% da economia local.</p></div><div class="bul a-rise" style="--d:730"><p class="t-card">Salto econômico</p><p class="t-small">o PIB per capita passou de R$ 10,6 mil em 2010 para R$ 148,5 mil em 2023.</p></div><div class="bul a-rise" style="--d:810"><p class="t-card">Localização estratégica</p><p class="t-small">às margens da BR-376 (Rodovia do Café), um dos principais corredores logísticos do Paraná.</p></div></div></div><div class="p cob a-panel" style="grid-column:9 / span 4;grid-row:6 / span 3;--d:380"><p class="mono">Empregos formais</p><div><p class="t-num" style="font-size:96px" data-count="7.1" data-dec="1" data-pre="~" data-suf=" mil">~7,1 mil</p><p class="t-small">vínculos · média de R$ 4,2 mil (média do PR: R$ 3,7 mil)</p></div></div></div><p class="pagenum paper">04 / 14</p></section><section class="slide" data-kind="divider" data-sec="2" data-label="Seção 02 · Base produtiva" aria-label="Seção 02 · Base produtiva"><div class="frame"><div class="p sky a-panel" style="grid-column:1 / span 5;grid-row:1 / span 8;--d:0"><p class="mono">Seção</p><p class="t-ord a-pop" style="--d:150">02</p></div><div class="p ink a-panel" style="grid-column:6 / span 7;grid-row:1 / span 5;--d:100"><div class="mark"><i></i><i></i><i></i><i></i></div><p class="mono sky-t">Seção 02 / 04</p><div><div class="m"><h2 class="t-display a-mask" style="--d:250">Base produtiva</h2></div><p class="t-body soft" style="margin-top:18px">Empresas e ecossistema · Ortigueira</p></div></div><div class="p  a-panel" style="grid-column:6 / span 4;grid-row:6 / span 3;--d:250"><p class="mono">do valor adicionado na indústria</p><p class="t-num" style="font-size:120px" data-count="63.3" data-dec="1" data-pre="" data-suf="%">63,3%</p></div><div class="p cob a-panel" style="grid-column:10 / span 3;grid-row:6 / span 3;--d:320"><p class="mono">Nesta seção</p><div><p class="li a-rise" style="--d:500"><span>01</span>Principais setores e empresas</p><p class="li a-rise" style="--d:570"><span>02</span>Números do setor produtivo</p><p class="li a-rise" style="--d:640"><span>03</span>Ecossistema de desenvolvimento</p></div></div></div><p class="pagenum ink">05 / 14</p></section><section class="slide" data-kind="content" data-sec="2" data-label="Principais setores e empresas" aria-label="Principais setores e empresas"><div class="frame"><div class="p ink a-panel" style="grid-column:1 / span 3;grid-row:1 / span 8;--d:0"><p class="mono soft">02 / 04 · Base produtiva</p><div><div class="m"><h2 class="t-sub a-mask" style="--d:100">Principais setores e empresas</h2></div><p class="mono-s soft" style="margin-top:28px">Fonte: Klabin · Copel · Seab-PR / Deral – VBP 2023 · IBGE – Pesquisa da Pecuária Municipal 2024</p></div></div><div class="p cob a-panel" style="grid-column:4 / span 3;grid-row:1 / span 4;--d:150"><div class="ptop"><p class="mono">Âncora</p><p class="mono">01</p></div><div><h3 class="t-card">Celulose e papel</h3><p class="t-small" style="margin-top:14px">Klabin – Unidade Ortigueira (projetos Puma I e II), em operação desde 2016: 1,6 milhão de t/ano de celulose e 900 mil t/ano de papéis para embalagem.</p></div></div><div class="p  a-panel" style="grid-column:7 / span 3;grid-row:1 / span 4;--d:220"><div class="ptop"><p class="mono">Energia</p><p class="mono">02</p></div><div><h3 class="t-card">Geração hidrelétrica</h3><p class="t-small" style="margin-top:14px">Usina Hidrelétrica Mauá (Copel), no Rio Tibagi: 361 MW, energia para cerca de 1 milhão de pessoas.</p></div></div><div class="p  a-panel" style="grid-column:10 / span 3;grid-row:1 / span 4;--d:290"><div class="ptop"><p class="mono">Agro</p><p class="mono">03</p></div><div><h3 class="t-card">Avicultura e grãos</h3><p class="t-small" style="margin-top:14px">Frango para reprodução (R$ 252,8 mi) e soja (R$ 247,7 mi), que somam metade do VBP agropecuário.</p></div></div><div class="p  a-panel" style="grid-column:4 / span 3;grid-row:5 / span 4;--d:360"><div class="ptop"><p class="mono">Agro</p><p class="mono">04</p></div><div><h3 class="t-card">Apicultura</h3><p class="t-small" style="margin-top:14px">805 toneladas de mel por ano: 5º maior produtor de mel do Brasil.</p></div></div><div class="p sky a-panel" style="grid-column:7 / span 3;grid-row:5 / span 4;--d:430"><div class="ptop"><p class="mono">Florestal</p><p class="mono">05</p></div><div><h3 class="t-card">Silvicultura</h3><p class="t-small" style="margin-top:14px">Florestas plantadas para papel e celulose: R$ 136,8 mi em valor de produção (2023).</p></div></div><div class="p  a-panel" style="grid-column:10 / span 3;grid-row:5 / span 4;--d:500"><div class="ptop"><p class="mono">Serviços</p><p class="mono">06</p></div><div><h3 class="t-card">Logística e serviços industriais</h3><p class="t-small" style="margin-top:14px">Fornecedores e prestadores de serviço da cadeia de celulose, no eixo da BR-376.</p></div></div></div><p class="pagenum ink">06 / 14</p></section><section class="slide" data-kind="content" data-sec="2" data-label="Setor produtivo e ecossistema" aria-label="Setor produtivo e ecossistema"><div class="frame"><div class="p ink head a-panel" style="grid-column:1 / span 12;grid-row:1;--d:0"><div class="m" style="flex:1"><h2 class="t-title a-mask" style="--d:80;font-size:75px">Setor produtivo e ecossistema</h2></div><p class="mono soft">02 / 04 · Base produtiva</p></div><div class="p sky a-panel" style="grid-column:1 / span 3;grid-row:2 / span 3;--d:120"><p class="mono">valor bruto da produção agro</p><p class="t-num" style="font-size:82px" data-count="1.0" data-dec="0" data-pre="R$ " data-suf=" bi+">R$ 1 bi+</p></div><div class="p  a-panel" style="grid-column:4 / span 3;grid-row:2 / span 3;--d:190"><p class="mono">PIB per capita do PR</p><p class="t-num" style="font-size:140px" data-count="4.0" data-dec="0" data-pre="" data-suf="º">4º</p></div><div class="p  a-panel" style="grid-column:7 / span 3;grid-row:2 / span 3;--d:260"><p class="mono">produtor de mel do Brasil</p><p class="t-num" style="font-size:140px" data-count="5.0" data-dec="0" data-pre="" data-suf="º">5º</p></div><div class="p cob a-panel" style="grid-column:10 / span 3;grid-row:2 / span 3;--d:330"><p class="mono">exportados em 2025</p><p class="t-num" style="font-size:65px" data-count="773.0" data-dec="0" data-pre="US$ " data-suf=" mi">US$ 773 mi</p></div><div class="p ink a-panel" style="grid-column:1 / span 3;grid-row:5 / span 4;--d:420"><p class="mono sky-t">Ecossistema · 01</p><div><h3 class="t-h3">Klabin – 10 anos da Unidade Ortigueira (2026)</h3><p class="t-small" style="margin-top:12px">Cerca de 2 mil empregos diretos permanentes.</p></div></div><div class="p  a-panel" style="grid-column:4 / span 3;grid-row:5 / span 4;--d:490"><p class="mono ">Ecossistema · 02</p><div><h3 class="t-h3">IPS Campos Gerais</h3><p class="t-small" style="margin-top:12px">Índice de Progresso Social: diagnóstico social dos municípios da região.</p></div></div><div class="p  a-panel" style="grid-column:7 / span 3;grid-row:5 / span 4;--d:560"><p class="mono ">Ecossistema · 03</p><div><h3 class="t-h3">BNDES</h3><p class="t-small" style="margin-top:12px">R$ 3 bilhões no financiamento do Puma II, com investimentos sociais em educação e qualificação no entorno.</p></div></div><div class="p  a-panel" style="grid-column:10 / span 3;grid-row:5 / span 4;--d:630"><p class="mono ">Ecossistema · 04</p><div><h3 class="t-h3">AMCG</h3><p class="t-small" style="margin-top:12px">Associação dos Municípios dos Campos Gerais (19 municípios).</p></div></div></div><p class="pagenum paper">07 / 14</p></section><section class="slide" data-kind="divider" data-sec="3" data-label="Seção 03 · Oportunidades" aria-label="Seção 03 · Oportunidades"><div class="frame"><div class="p sky a-panel" style="grid-column:1 / span 5;grid-row:1 / span 8;--d:0"><p class="mono">Seção</p><p class="t-ord a-pop" style="--d:150">03</p></div><div class="p ink a-panel" style="grid-column:6 / span 7;grid-row:1 / span 5;--d:100"><div class="mark"><i></i><i></i><i></i><i></i></div><p class="mono sky-t">Seção 03 / 04</p><div><div class="m"><h2 class="t-display a-mask" style="--d:250">Oportunidades</h2></div><p class="t-body soft" style="margin-top:18px">O que buscamos atrair · Ortigueira</p></div></div><div class="p  a-panel" style="grid-column:6 / span 4;grid-row:6 / span 3;--d:250"><p class="mono">duplicação da BR-376</p><p class="t-num" style="font-size:82px" data-count="106.5" data-dec="1" data-pre="R$ " data-suf=" mi">R$ 106,5 mi</p></div><div class="p cob a-panel" style="grid-column:10 / span 3;grid-row:6 / span 3;--d:320"><p class="mono">Nesta seção</p><div><p class="li a-rise" style="--d:500"><span>01</span>Eixos estratégicos de atração</p><p class="li a-rise" style="--d:570"><span>02</span>Projetos estruturantes</p><p class="li a-rise" style="--d:640"><span>03</span>Klabin Ortigueira</p><p class="li a-rise" style="--d:710"><span>04</span>Duplicação da BR-376</p></div></div></div><p class="pagenum ink">08 / 14</p></section><section class="slide" data-kind="content" data-sec="3" data-label="Eixos estratégicos de atração" aria-label="Eixos estratégicos de atração"><div class="frame"><div class="p ink head a-panel" style="grid-column:1 / span 12;grid-row:1;--d:0"><div class="m" style="flex:1"><h2 class="t-title a-mask" style="--d:80;font-size:75px">Eixos estratégicos de atração</h2></div><p class="mono soft">03 / 04 · Oportunidades</p></div><div class="p cob a-panel" style="grid-column:1 / span 6;grid-row:2 / span 3;--d:120"><div class="ptop"><p class="t-ax">01</p><p class="mono">Indústria</p></div><div><h3 class="t-h3 big">Adensamento da cadeia de celulose e papel</h3><p class="t-small" style="margin-top:12px">Fornecedores, manutenção industrial, embalagens e transformação de papel junto à Klabin.</p></div></div><div class="p  a-panel" style="grid-column:7 / span 6;grid-row:2 / span 3;--d:200"><div class="ptop"><p class="t-ax">02</p><p class="mono">Agro</p></div><div><h3 class="t-h3 big">Agroindústria de mel, aves e grãos</h3><p class="t-small" style="margin-top:12px">Entreposto e beneficiamento de mel para exportação, integração avícola e armazenagem.</p></div></div><div class="p  a-panel" style="grid-column:1 / span 4;grid-row:5 / span 4;--d:280"><div class="ptop"><p class="t-ax">03</p><p class="mono">Infraestrutura</p></div><div><h3 class="t-h3 big">Logística e energia</h3><p class="t-small" style="margin-top:12px">Duplicação da BR-376 e áreas industriais no eixo rodoviário.</p></div></div><div class="p  a-panel" style="grid-column:5 / span 4;grid-row:5 / span 4;--d:360"><div class="ptop"><p class="t-ax">04</p><p class="mono">Social</p></div><div><h3 class="t-h3 big">Qualificação profissional</h3><p class="t-small" style="margin-top:12px">Formação de mão de obra local para a indústria e os serviços.</p></div></div><div class="p sky a-panel" style="grid-column:9 / span 4;grid-row:5 / span 4;--d:440"><div class="ptop"><p class="t-ax">05</p><p class="mono">Turismo</p></div><div><h3 class="t-h3 big">Natureza e rota do mel</h3><p class="t-small" style="margin-top:12px">Rio Tibagi, lago da Usina Mauá e turismo rural.</p></div></div></div><p class="pagenum paper">09 / 14</p></section><section class="slide" data-kind="content" data-sec="3" data-label="Projetos estruturantes" aria-label="Projetos estruturantes"><div class="frame"><div class="p ink head a-panel" style="grid-column:1 / span 12;grid-row:1;--d:0"><div class="m" style="flex:1"><h2 class="t-title a-mask" style="--d:80;font-size:64px">Projetos estruturantes em destaque</h2></div><p class="mono soft">03 / 04 · Oportunidades</p></div><div class="p tbl a-panel" style="grid-column:1 / span 8;grid-row:2 / span 7;--d:100"><div class="th"><span class="mono">Nº</span><span class="mono">Projeto</span><span class="mono" style="text-align:right">Impacto</span></div><div class="rows"><div class="tr a-rise" style="--d:200"><span class="mono">01</span><span class="t-body">Klabin – Unidade Ortigueira (Puma I e II)</span><span class="t-imp" data-count="21.0" data-dec="0" data-pre="R$ " data-suf=" bi">R$ 21 bi</span></div><div class="tr a-rise" style="--d:280"><span class="mono">02</span><span class="t-body">Duplicação da BR-376 (Ortigueira–Imbaú, 27,4 km)</span><span class="t-imp" data-count="106.5" data-dec="1" data-pre="R$ " data-suf=" mi">R$ 106,5 mi</span></div><div class="tr a-rise" style="--d:360"><span class="mono">03</span><span class="t-body">Usina Hidrelétrica Mauá – 361 MW</span><span class="t-imp word">Energia / Compensação financeira</span></div><div class="tr a-rise" style="--d:440"><span class="mono">04</span><span class="t-body">PR-340 – Estrada da Campina</span><span class="t-imp word">Logística industrial</span></div><div class="tr a-rise" style="--d:520"><span class="mono">05</span><span class="t-body">Cadeia do mel – 805 t/ano</span><span class="t-imp word">Exportação</span></div></div><p class="mono-s">Fonte: Klabin · Motiva Paraná · Copel · Governo do Paraná / AEN (2026)</p></div><div class="p cob a-panel" data-flip="feature" style="grid-column:9 / span 4;grid-row:2 / span 4;--d:200"><div class="mark"><i></i><i></i><i></i><i></i></div><p class="mono">Projeto principal</p><div><p class="t-num" style="font-size:114px" data-count="21.0" data-dec="0" data-pre="R$ " data-suf=" bi">R$ 21 bi</p><p class="t-body">Klabin – Unidade Ortigueira (Puma I e II)</p></div></div><div class="p sky a-panel" style="grid-column:9 / span 4;grid-row:6 / span 3;--d:300"><p class="mono">A seguir, em destaque</p><div class="nx"><p class="t-h3 big">Klabin Ortigueira · Duplicação da BR-376</p><svg class="arrow" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 32 H54 M36 14 L54 32 L36 50" fill="none" stroke="currentColor" stroke-width="6"/></svg></div></div></div><p class="pagenum paper">10 / 14</p></section><section class="slide" data-kind="feature" data-sec="3" data-label="Klabin Ortigueira" aria-label="Klabin Ortigueira"><div class="frame"><div class="p ink a-panel" style="grid-column:1 / span 7;grid-row:1 / span 4;--d:0"><div class="mark"><i></i><i></i><i></i><i></i></div><p class="mono sky-t">03 / 04 · Empresa âncora</p><div class="m"><h2 class="t-display a-mask" style="--d:200;font-size:95px">Klabin Ortigueira</h2></div></div><div class="p sky a-panel" data-flip="feature" style="grid-column:8 / span 5;grid-row:1 / span 4;--d:120"><p class="mono">Investimento</p><p class="t-num" style="font-size:146px" data-count="21.0" data-dec="0" data-pre="R$ " data-suf=" bi">R$ 21 bi</p></div><div class="p  a-panel" style="grid-column:1 / span 7;grid-row:5 / span 4;--d:250"><p class="t-lead">Unidade Ortigueira em operação desde 2016, com os projetos Puma I e II: 1,6 milhão de t/ano de celulose e 900 mil t/ano de papéis para embalagem. Em 2026, completa 10 anos.</p><p class="mono-s">Fonte: Klabin – 10 anos da Unidade Ortigueira (2026) · BNDES</p></div><div class="p ink f1 a-panel" style="grid-column:8 / span 5;grid-row:5 / span 1;--d:400"><div class="fact row"><p class="t-num" style="font-size:38px" data-count="2.5" data-dec="1" data-pre="~" data-suf=" mi t/ano">~2,5 mi t/ano</p><p class="t-small">de celulose e papéis</p></div></div><div class="p  f1 a-panel" style="grid-column:8 / span 5;grid-row:6 / span 1;--d:480"><div class="fact row"><p class="t-num" style="font-size:56px" data-count="2.0" data-dec="0" data-pre="~" data-suf=" mil">~2 mil</p><p class="t-small">empregos diretos</p></div></div><div class="p  f1 a-panel" style="grid-column:8 / span 5;grid-row:7 / span 1;--d:560"><div class="fact row"><p class="t-num" style="font-size:56px" data-count="40.0" data-dec="0" data-pre="" data-suf=" mil">40 mil</p><p class="t-small">trabalhadores nas obras do Puma I</p></div></div><div class="p  f1 a-panel" style="grid-column:8 / span 5;grid-row:8 / span 1;--d:640"><div class="fact row"><p class="t-num" style="font-size:56px" data-count="33.0" data-dec="0" data-pre="" data-suf=" mil">33 mil</p><p class="t-small">vagas diretas e indiretas no Puma II</p></div></div></div><p class="pagenum paper">11 / 14</p></section><section class="slide" data-kind="feature" data-sec="3" data-label="Duplicação da BR-376" aria-label="Duplicação da BR-376"><div class="frame"><div class="p ink a-panel" style="grid-column:1 / span 7;grid-row:1 / span 4;--d:0"><div class="mark"><i></i><i></i><i></i><i></i></div><p class="mono sky-t">03 / 04 · Projeto em destaque</p><div class="m"><h2 class="t-display a-mask" style="--d:200;font-size:80px">Duplicação da BR-376</h2></div></div><div class="p sky a-panel" style="grid-column:8 / span 5;grid-row:1 / span 4;--d:120"><p class="mono">Investimento</p><p class="t-num" style="font-size:106px" data-count="106.5" data-dec="1" data-pre="R$ " data-suf=" mi">R$ 106,5 mi</p></div><div class="p  a-panel" style="grid-column:1 / span 7;grid-row:5 / span 4;--d:250"><p class="t-lead">Pistas duplicadas entre Ortigueira e Imbaú, executadas pela concessionária Motiva Paraná, com mais capacidade e segurança em um dos principais corredores logísticos do Paraná.</p><p class="mono-s">Fonte: Motiva Paraná – duplicação da BR-376 (2026)</p></div><div class="p ink a-panel" style="grid-column:8 / span 5;grid-row:5 / span 2;--d:400"><div class="fact"><p class="t-num" style="font-size:71px" data-count="27.4" data-dec="1" data-pre="" data-suf=" km">27,4 km</p><p class="t-small">de pistas duplicadas</p></div></div><div class="p  f1 a-panel" style="grid-column:8 / span 5;grid-row:7 / span 1;--d:480"><div class="fact row"><p class="t-num" style="font-size:35px">km 348,5–375,9</p><p class="t-small">trecho Ortigueira–Imbaú</p></div></div><div class="p  f1 a-panel" style="grid-column:8 / span 5;grid-row:8 / span 1;--d:560"><div class="fact row"><p class="t-num" style="font-size:38px">Motiva Paraná</p><p class="t-small">concessionária responsável</p></div></div></div><p class="pagenum paper">12 / 14</p></section><section class="slide" data-kind="divider" data-sec="4" data-label="Seção 04 · Referências" aria-label="Seção 04 · Referências"><div class="frame"><div class="p sky a-panel" style="grid-column:1 / span 5;grid-row:1 / span 8;--d:0"><p class="mono">Seção</p><p class="t-ord a-pop" style="--d:150">04</p></div><div class="p ink a-panel" style="grid-column:6 / span 7;grid-row:1 / span 5;--d:100"><div class="mark"><i></i><i></i><i></i><i></i></div><p class="mono sky-t">Seção 04 / 04</p><div><div class="m"><h2 class="t-display a-mask" style="--d:250">Referências</h2></div><p class="t-body soft" style="margin-top:18px">Fontes consultadas · Ortigueira</p></div></div><div class="p  a-panel" style="grid-column:6 / span 4;grid-row:6 / span 3;--d:250"><p class="mono">fontes e documentos consultados</p><p class="t-num" style="font-size:120px" data-count="13.0" data-dec="0" data-pre="" data-suf="">13</p></div><div class="p cob a-panel" style="grid-column:10 / span 3;grid-row:6 / span 3;--d:320"><p class="mono">Nesta seção</p><div><p class="li a-rise" style="--d:500"><span>01</span>Institutos e órgãos oficiais</p><p class="li a-rise" style="--d:570"><span>02</span>Trabalho e emprego</p><p class="li a-rise" style="--d:640"><span>03</span>Fontes setoriais e empresas</p></div></div></div><p class="pagenum ink">13 / 14</p></section><section class="slide" data-kind="refs" data-sec="4" data-label="Fontes consultadas" aria-label="Fontes consultadas"><div class="frame"><div class="p ink head a-panel" style="grid-column:1 / span 12;grid-row:1;--d:0"><div class="m" style="flex:1"><h2 class="t-title a-mask" style="--d:80;font-size:76px">Fontes consultadas</h2></div><p class="mono soft">04 / 04 · Referências</p></div><div class="p top a-panel" style="grid-column:1 / span 4;grid-row:2 / span 3;--d:120"><p class="mono">Institutos e órgãos oficiais</p><ul class="refs"><li>IBGE – Censo Demográfico 2022; Estimativas da População 2026; PIB dos Municípios 2023; Pesquisa da Pecuária Municipal 2024.</li><li>Ipardes – Índice Ipardes de Desempenho Municipal; análise do PIB municipal 2023.</li><li>SICONFI / Tesouro Nacional – receitas e despesas municipais 2025.</li></ul></div><div class="p top a-panel" style="grid-column:5 / span 4;grid-row:2 / span 3;--d:190"><p class="mono">Trabalho e emprego</p><ul class="refs"><li>MTE / RAIS – vínculos ativos.</li><li>MTE / Novo Caged – competência outubro/2026.</li></ul></div><div class="p top a-panel" style="grid-column:9 / span 4;grid-row:2 / span 3;--d:260"><p class="mono">Agronegócio</p><ul class="refs"><li>Seab-PR / Deral – Valor Bruto da Produção Agropecuária 2023.</li></ul></div><div class="p top a-panel" style="grid-column:1 / span 4;grid-row:5 / span 3;--d:330"><p class="mono">Infraestrutura, energia e logística</p><ul class="refs"><li>Motiva Paraná – duplicação da BR-376 (2026).</li><li>Copel – Usina Hidrelétrica Mauá.</li><li>Governo do Paraná / AEN.</li></ul></div><div class="p top a-panel" style="grid-column:5 / span 4;grid-row:5 / span 3;--d:400"><p class="mono">Empresas</p><ul class="refs"><li>Klabin – 10 anos da Unidade Ortigueira (2026).</li><li>BNDES – financiamento do Projeto Puma II.</li></ul></div><div class="p top a-panel" style="grid-column:9 / span 4;grid-row:5 / span 3;--d:470"><p class="mono">Comércio exterior e região</p><ul class="refs"><li>MDIC / Comex Stat – exportações 2025.</li><li>AMCG – Associação dos Municípios dos Campos Gerais.</li></ul></div><div class="p sky src a-panel" style="grid-column:1 / span 12;grid-row:8;--d:550"><p class="t-small">Documento sintetizado para fins de apresentação institucional e captação de investimentos. Todos os dados são de fontes públicas e podem ser verificados junto às instituições emissoras.</p></div></div><p class="pagenum paper">14 / 14</p></section></main>
+:root{--sun:#8CC4F2;--sun-rgb:140,196,242;--haze-rgb:176,208,236;--ink:#122A5E;--ember-rgb:226,107,74;--stage:#0E1D40}</style></head>
+<body>
+<main class="stage" aria-label="Apresentação: Panorama Socioeconômico 2026 — Ortigueira"><section class="slide" data-kind="cover" data-label="Capa" aria-label="Capa">
+<div class="tiles"><div class="tile" style="grid-column:1 / 2;grid-row:1 / 3;opacity:0.5"></div><div class="tile" style="grid-column:4 / 5;grid-row:1 / 2;opacity:0.35"></div><div class="tile" style="grid-column:3 / 5;grid-row:6 / 9;opacity:0.45"></div><div class="tile" style="grid-column:1 / 2;grid-row:7 / 9;opacity:0.3"></div></div>
+<div class="bloom" style="left:560px;top:120px;width:980px;height:900px;--d:0"></div><div class="ember" style="left:1500px;top:-160px;width:640px;height:640px"></div>
+<div class="content">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start">
+    <p class="label tx">Panorama socioeconômico · Campos Gerais · Paraná</p>
+    <p class="headline tx" style="text-align:right;line-height:.96">Edição<br>2026</p>
+  </div>
+  <div style="position:absolute;left:96px;top:300px"><div class="m"><h1 class="display sp">Ortigueira</h1></div></div>
+  <p class="lede tx" style="position:absolute;left:1300px;top:420px;width:524px">Indicadores econômicos, perfil produtivo e oportunidades de investimento da maior economia por habitante dos Campos Gerais, sede do maior complexo de celulose e papel do Paraná.</p>
+  <div class="footband" style="position:absolute;left:96px;right:96px;bottom:96px;grid-template-columns:repeat(4,1fr)"><div class="fcell"><p class="label tx">Habitantes · 2026</p><p class="num-sm tx" data-count="24808.0" data-dec="0" data-pre="" data-suf="">24.808</p><p class="body-sm tx">segundo a estimativa do IBGE</p></div><div class="fcell"><p class="label tx">PIB municipal · 2023</p><p class="num-sm tx" data-count="3.6" data-dec="1" data-pre="R$ " data-suf=" bi">R$ 3,6 bi</p><p class="body-sm tx">soma de tudo o que o município produz</p></div><div class="fcell"><p class="label tx">PIB per capita</p><p class="num-sm tx" data-count="4.0" data-dec="0" data-pre="" data-suf="º">4º</p><p class="body-sm tx">do Paraná</p></div><div class="fcell"><p class="label tx">Klabin</p><p class="num-sm tx" data-count="21.0" data-dec="0" data-pre="R$ " data-suf=" bi">R$ 21 bi</p><p class="body-sm tx">investidos no município</p></div></div>
+</div><p class="pagenum">01 / 14</p></section><section class="slide" data-kind="divider" data-label="Seção 01 · Indicadores" aria-label="Seção 01 · Indicadores">
+<div class="bloom" style="left:1180px;top:-300px;width:1100px;height:1100px;--d:0"></div><div class="ember" style="left:-160px;top:760px;width:520px;height:520px"></div>
+<p class="rail fade">Seção 01 / 04 — Indicadores</p>
+<p class="jumbo odo-host" style="position:absolute;left:130px;top:150px" aria-label="01">01</p>
+<div style="position:absolute;left:1000px;top:150px;width:824px">
+  <p class="label tx">Seção 01 / 04</p>
+  <div class="m" style="margin-top:24px"><h2 class="display-md sp" style="font-size:170px">Indicadores</h2></div>
+  <p class="headline-sm it tx" style="margin-top:22px">Perfil geral e econômico</p>
+  <div class="rule" style="margin-top:48px"></div>
+  <div class="strand tx" style="padding:14px 0"><p class="strand-num">01</p><p class="strand-title" style="font-size:34px">População e território</p></div><div class="strand tx" style="padding:14px 0"><p class="strand-num">02</p><p class="strand-title" style="font-size:34px">Indicadores econômicos</p></div><div class="strand tx" style="padding:14px 0"><p class="strand-num">03</p><p class="strand-title" style="font-size:34px">Emprego e estrutura produtiva</p></div>
+</div><p class="pagenum">02 / 14</p></section><section class="slide" data-kind="content" data-label="Perfil geral e econômico" aria-label="Perfil geral e econômico">
+<div class="bloom" style="left:-220px;top:420px;width:900px;height:900px;--d:0"></div><div class="ember" style="left:1560px;top:-120px;width:520px;height:520px"></div>
+<div class="content">
+  <div><div class="topband"><div><p class="label tx">01 / 04 — Indicadores</p><div class="m"><h2 class="headline sp" style="margin-top:14px">Perfil geral e econômico</h2></div></div><p class="mono tx" style="text-align:right;max-width:520px">Fonte: IBGE – PIB dos Municípios 2023 · Ipardes · SICONFI · Comex Stat · MTE/Novo Caged</p></div><div class="rule"></div></div>
+  <div style="display:grid;grid-template-columns:680px 1fr;gap:96px;margin-top:44px">
+    <div>
+      <p class="label tx">População · estimativa IBGE 2026</p>
+      <p class="num-lg tx" data-count="24808.0" data-dec="0" data-pre="" data-suf="">24.808</p>
+      <p class="mono tx" style="margin-top:10px">habitantes · estimativa IBGE 2026</p>
+      <p class="body tx" style="margin-top:34px;width:600px">2.431 km² de território, um dos maiores do Paraná. Maior economia por habitante entre os 19 municípios da AMCG, que somam R$ 56,14 bi de PIB (2023).</p>
+      <p class="label tx" style="margin-top:28px">Região imediata de Telêmaco Borba · AMCG</p>
+    </div>
+    <div><div class="rule soft"></div><div class="ledger tx" style="grid-template-columns:1fr 210px 330px"><p class="ledger-title">PIB total</p><p class="mono">2023</p><p class="val" data-count="3.6" data-dec="1" data-pre="R$ " data-suf=" bi">R$ 3,6 bi</p></div><div class="ledger tx" style="grid-template-columns:1fr 210px 330px"><p class="ledger-title">PIB per capita</p><p class="mono">2023</p><p class="val" data-count="148490.0" data-dec="0" data-pre="R$ " data-suf="">R$ 148.490</p></div><div class="ledger tx" style="grid-template-columns:1fr 210px 330px"><p class="ledger-title">Crescimento do PIB</p><p class="mono">2021–2023</p><p class="val" data-count="31.75" data-dec="2" data-pre="+" data-suf="%">+31,75%</p></div><div class="ledger tx" style="grid-template-columns:1fr 210px 330px"><p class="ledger-title">Receitas municipais</p><p class="mono">2025</p><p class="val" data-count="309.6" data-dec="1" data-pre="R$ " data-suf=" mi">R$ 309,6 mi</p></div><div class="ledger tx" style="grid-template-columns:1fr 210px 330px"><p class="ledger-title">Exportações</p><p class="mono">2025</p><p class="val" data-count="773.2" data-dec="1" data-pre="US$ " data-suf=" mi">US$ 773,2 mi</p></div><div class="ledger tx" style="grid-template-columns:1fr 210px 330px"><p class="ledger-title">IPDM Ipardes</p><p class="mono">2022</p><p class="val" data-count="0.776" data-dec="4" data-pre="" data-suf="">0,7760</p></div></div>
+  </div>
+</div><p class="pagenum">03 / 14</p></section><section class="slide" data-kind="content" data-label="Emprego e estrutura produtiva" aria-label="Emprego e estrutura produtiva">
+<div class="bloom" style="left:380px;top:520px;width:760px;height:640px;--d:0"></div>
+<div class="panel" style="left:1300px;top:0;width:620px;height:1080px"></div>
+<div class="content" style="right:620px">
+  <div><div class="topband"><div><p class="label tx">01 / 04 — Indicadores</p><div class="m"><h2 class="headline sp" style="margin-top:14px">Emprego e estrutura produtiva</h2></div></div><p class="mono tx" style="text-align:right;max-width:520px"></p></div><div class="rule"></div></div>
+  <p class="label tx" style="margin-top:40px">Composição do valor adicionado · 2023</p>
+  <div style="margin-top:12px"><div class="chartrow"><p class="body tx">Indústria</p><div><div class="bar lit" style="width:100.0%"></div></div><p class="mono tx" style="text-align:right;font-size:24px">63,3%</p></div><div class="chartrow"><p class="body tx">Serviços</p><div><div class="bar" style="width:27.5%"></div></div><p class="mono tx" style="text-align:right;font-size:24px">17,4%</p></div><div class="chartrow"><p class="body tx">Agropecuária</p><div><div class="bar" style="width:22.3%"></div></div><p class="mono tx" style="text-align:right;font-size:24px">14,1%</p></div><div class="chartrow"><p class="body tx">Adm. pública</p><div><div class="bar" style="width:8.2%"></div></div><p class="mono tx" style="text-align:right;font-size:24px">5,2%</p></div></div>
+  <div class="footband" style="grid-template-columns:repeat(3,1fr);gap:36px;margin-top:40px"><div class="fcell"><p class="label tx">Indústria</p><p class="body-sm tx">responde por 63% da economia local.</p></div><div class="fcell"><p class="label tx">Salto econômico</p><p class="body-sm tx">o PIB per capita passou de R$ 10,6 mil em 2010 para R$ 148,5 mil em 2023.</p></div><div class="fcell"><p class="label tx">Localização estratégica</p><p class="body-sm tx">às margens da BR-376 (Rodovia do Café), um dos principais corredores logísticos do Paraná.</p></div></div>
+</div>
+<div style="position:absolute;left:1380px;top:88px;width:460px">
+  <p class="label tx">Novos empregos formais</p>
+  <p class="num-lg tx" data-count="105.0" data-dec="0" data-pre="+" data-suf="">+105</p>
+  <p class="body tx" style="margin-top:18px">novos empregos formais em jan–out/2026</p>
+  <div class="rule" style="margin:48px 0 32px"></div>
+  <p class="label tx">Empregos formais</p>
+  <p class="num-md tx" style="font-size:115px" data-count="7.1" data-dec="1" data-pre="~" data-suf=" mil">~7,1 mil</p>
+  <p class="body tx" style="margin-top:18px">vínculos · média de R$ 4,2 mil (média do PR: R$ 3,7 mil)</p>
+</div><p class="pagenum">04 / 14</p></section><section class="slide" data-kind="divider" data-label="Seção 02 · Base produtiva" aria-label="Seção 02 · Base produtiva">
+<div class="bloom" style="left:1180px;top:-300px;width:1100px;height:1100px;--d:0"></div><div class="ember" style="left:-160px;top:760px;width:520px;height:520px"></div>
+<p class="rail fade">Seção 02 / 04 — Base produtiva</p>
+<p class="jumbo odo-host" style="position:absolute;left:130px;top:150px" aria-label="02">02</p>
+<div style="position:absolute;left:1000px;top:150px;width:824px">
+  <p class="label tx">Seção 02 / 04</p>
+  <div class="m" style="margin-top:24px"><h2 class="display-md sp" style="font-size:133px">Base produtiva</h2></div>
+  <p class="headline-sm it tx" style="margin-top:22px">Empresas e ecossistema</p>
+  <div class="rule" style="margin-top:48px"></div>
+  <div class="strand tx" style="padding:14px 0"><p class="strand-num">01</p><p class="strand-title" style="font-size:34px">Principais setores e empresas</p></div><div class="strand tx" style="padding:14px 0"><p class="strand-num">02</p><p class="strand-title" style="font-size:34px">Números do setor produtivo</p></div><div class="strand tx" style="padding:14px 0"><p class="strand-num">03</p><p class="strand-title" style="font-size:34px">Ecossistema de desenvolvimento</p></div>
+</div><p class="pagenum">05 / 14</p></section><section class="slide" data-kind="content" data-label="Principais setores e empresas" aria-label="Principais setores e empresas">
+<div class="bloom" style="left:1260px;top:560px;width:900px;height:900px;--d:0"></div><div class="ember" style="left:-200px;top:-200px;width:600px;height:600px"></div>
+<div class="content">
+  <div><div class="topband"><div><p class="label tx">02 / 04 — Base produtiva</p><div class="m"><h2 class="headline sp" style="margin-top:14px">Principais setores e empresas</h2></div></div><p class="mono tx" style="text-align:right;max-width:520px">Fonte: Klabin · Copel · Seab-PR / Deral – VBP 2023 · IBGE – Pesquisa da Pecuária Municipal 2024</p></div><div class="rule"></div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 96px;margin-top:16px">
+    <div><div class="strand"><p class="strand-num tx">01</p><div><p class="label tx">Âncora</p><p class="strand-title sp-soft tx" style="margin-top:10px">Celulose e papel</p><p class="body-sm tx" style="margin-top:10px">Klabin – Unidade Ortigueira (projetos Puma I e II), em operação desde 2016: 1,6 milhão de t/ano de celulose e 900 mil t/ano de papéis para embalagem.</p></div></div><div class="strand"><p class="strand-num tx">03</p><div><p class="label tx">Agro</p><p class="strand-title sp-soft tx" style="margin-top:10px">Avicultura e grãos</p><p class="body-sm tx" style="margin-top:10px">Frango para reprodução (R$ 252,8 mi) e soja (R$ 247,7 mi), que somam metade do VBP agropecuário.</p></div></div><div class="strand"><p class="strand-num tx">05</p><div><p class="label tx">Florestal</p><p class="strand-title sp-soft tx" style="margin-top:10px">Silvicultura</p><p class="body-sm tx" style="margin-top:10px">Florestas plantadas para papel e celulose: R$ 136,8 mi em valor de produção (2023).</p></div></div></div>
+    <div><div class="strand"><p class="strand-num tx">02</p><div><p class="label tx">Energia</p><p class="strand-title sp-soft tx" style="margin-top:10px">Geração hidrelétrica</p><p class="body-sm tx" style="margin-top:10px">Usina Hidrelétrica Mauá (Copel), no Rio Tibagi: 361 MW, energia para cerca de 1 milhão de pessoas.</p></div></div><div class="strand"><p class="strand-num tx">04</p><div><p class="label tx">Agro</p><p class="strand-title sp-soft tx" style="margin-top:10px">Apicultura</p><p class="body-sm tx" style="margin-top:10px">805 toneladas de mel por ano: 5º maior produtor de mel do Brasil.</p></div></div><div class="strand"><p class="strand-num tx">06</p><div><p class="label tx">Serviços</p><p class="strand-title sp-soft tx" style="margin-top:10px">Logística e serviços industriais</p><p class="body-sm tx" style="margin-top:10px">Fornecedores e prestadores de serviço da cadeia de celulose, no eixo da BR-376.</p></div></div></div>
+  </div>
+</div><p class="pagenum">06 / 14</p></section><section class="slide" data-kind="content" data-label="Setor produtivo e ecossistema" aria-label="Setor produtivo e ecossistema">
+<div class="bloom" style="left:-160px;top:-260px;width:980px;height:980px;--d:0"></div><div class="ember" style="left:1520px;top:700px;width:560px;height:560px"></div>
+<div class="content">
+  <div><div class="topband"><div><p class="label tx">02 / 04 — Base produtiva</p><div class="m"><h2 class="headline sp" style="margin-top:14px">Setor produtivo e ecossistema</h2></div></div><p class="mono tx" style="text-align:right;max-width:520px">Fonte: Seab-PR / Deral · Klabin · BNDES · AMCG · Comex Stat</p></div><div class="rule"></div></div>
+  <div class="footband" style="grid-template-columns:repeat(4,1fr);margin-top:44px"><div class="fcell" style="gap:18px"><p class="label tx">valor bruto da produção agro</p><p class="num-lg tx" style="font-size:95px" data-count="1.0" data-dec="0" data-pre="R$ " data-suf=" bi+">R$ 1 bi+</p></div><div class="fcell" style="gap:18px"><p class="label tx">PIB per capita do PR</p><p class="num-lg tx" style="font-size:170px" data-count="4.0" data-dec="0" data-pre="" data-suf="º">4º</p></div><div class="fcell" style="gap:18px"><p class="label tx">produtor de mel do Brasil</p><p class="num-lg tx" style="font-size:170px" data-count="5.0" data-dec="0" data-pre="" data-suf="º">5º</p></div><div class="fcell" style="gap:18px"><p class="label tx">exportados em 2025</p><p class="num-lg tx" style="font-size:76px" data-count="773.0" data-dec="0" data-pre="US$ " data-suf=" mi">US$ 773 mi</p></div></div>
+  <p class="label tx" style="margin-top:84px">Ecossistema de desenvolvimento</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 96px;margin-top:6px"><div class="strand" style="padding:26px 0"><p class="strand-num tx">01</p><div><p class="strand-title tx">Klabin – 10 anos da Unidade Ortigueira (2026)</p><p class="body tx" style="margin-top:10px">Cerca de 2 mil empregos diretos permanentes.</p></div></div><div class="strand" style="padding:26px 0"><p class="strand-num tx">02</p><div><p class="strand-title tx">IPS Campos Gerais</p><p class="body tx" style="margin-top:10px">Índice de Progresso Social: diagnóstico social dos municípios da região.</p></div></div><div class="strand" style="padding:26px 0"><p class="strand-num tx">03</p><div><p class="strand-title tx">BNDES</p><p class="body tx" style="margin-top:10px">R$ 3 bilhões no financiamento do Puma II, com investimentos sociais em educação e qualificação no entorno.</p></div></div><div class="strand" style="padding:26px 0"><p class="strand-num tx">04</p><div><p class="strand-title tx">AMCG</p><p class="body tx" style="margin-top:10px">Associação dos Municípios dos Campos Gerais (19 municípios).</p></div></div></div>
+</div><p class="pagenum">07 / 14</p></section><section class="slide" data-kind="divider" data-label="Seção 03 · Oportunidades" aria-label="Seção 03 · Oportunidades">
+<div class="bloom" style="left:1180px;top:-300px;width:1100px;height:1100px;--d:0"></div><div class="ember" style="left:-160px;top:760px;width:520px;height:520px"></div>
+<p class="rail fade">Seção 03 / 04 — Oportunidades</p>
+<p class="jumbo odo-host" style="position:absolute;left:130px;top:150px" aria-label="03">03</p>
+<div style="position:absolute;left:1000px;top:150px;width:824px">
+  <p class="label tx">Seção 03 / 04</p>
+  <div class="m" style="margin-top:24px"><h2 class="display-md sp" style="font-size:144px">Oportunidades</h2></div>
+  <p class="headline-sm it tx" style="margin-top:22px">O que buscamos atrair</p>
+  <div class="rule" style="margin-top:48px"></div>
+  <div class="strand tx" style="padding:14px 0"><p class="strand-num">01</p><p class="strand-title" style="font-size:34px">Eixos estratégicos de atração</p></div><div class="strand tx" style="padding:14px 0"><p class="strand-num">02</p><p class="strand-title" style="font-size:34px">Projetos estruturantes</p></div><div class="strand tx" style="padding:14px 0"><p class="strand-num">03</p><p class="strand-title" style="font-size:34px">Klabin Ortigueira</p></div><div class="strand tx" style="padding:14px 0"><p class="strand-num">04</p><p class="strand-title" style="font-size:34px">Duplicação da BR-376</p></div>
+</div><p class="pagenum">08 / 14</p></section><section class="slide" data-kind="content" data-label="Eixos estratégicos de atração" aria-label="Eixos estratégicos de atração">
+<div class="bloom" style="left:1100px;top:-360px;width:1100px;height:1100px;--d:0"></div><div class="ember" style="left:-180px;top:760px;width:560px;height:560px"></div>
+<div class="content">
+  <div><div class="topband"><div><p class="label tx">03 / 04 — Oportunidades</p><div class="m"><h2 class="headline sp" style="margin-top:14px">Eixos estratégicos de atração</h2></div></div><p class="mono tx" style="text-align:right;max-width:520px">Fonte: Governo do Paraná / AEN · Klabin · Copel</p></div><div class="rule"></div></div>
+  <div style="margin-top:20px"><div class="strand tx" style="grid-template-columns:76px 640px 280px 1fr;align-items:baseline;padding:22px 0"><p class="strand-num">01</p><p class="strand-title">Adensamento da cadeia de celulose e papel</p><p class="label">Indústria</p><p class="body-sm">Fornecedores, manutenção industrial, embalagens e transformação de papel junto à Klabin.</p></div><div class="strand tx" style="grid-template-columns:76px 640px 280px 1fr;align-items:baseline;padding:22px 0"><p class="strand-num">02</p><p class="strand-title">Agroindústria de mel, aves e grãos</p><p class="label">Agro</p><p class="body-sm">Entreposto e beneficiamento de mel para exportação, integração avícola e armazenagem.</p></div><div class="strand tx" style="grid-template-columns:76px 640px 280px 1fr;align-items:baseline;padding:22px 0"><p class="strand-num">03</p><p class="strand-title">Logística e energia</p><p class="label">Infraestrutura</p><p class="body-sm">Duplicação da BR-376 e áreas industriais no eixo rodoviário.</p></div><div class="strand tx" style="grid-template-columns:76px 640px 280px 1fr;align-items:baseline;padding:22px 0"><p class="strand-num">04</p><p class="strand-title">Qualificação profissional</p><p class="label">Social</p><p class="body-sm">Formação de mão de obra local para a indústria e os serviços.</p></div><div class="strand tx" style="grid-template-columns:76px 640px 280px 1fr;align-items:baseline;padding:22px 0"><p class="strand-num">05</p><p class="strand-title">Natureza e rota do mel</p><p class="label">Turismo</p><p class="body-sm">Rio Tibagi, lago da Usina Mauá e turismo rural.</p></div></div>
+</div><p class="pagenum">09 / 14</p></section><section class="slide" data-kind="content" data-label="Projetos estruturantes" aria-label="Projetos estruturantes">
+<div class="bloom" style="left:1260px;top:560px;width:820px;height:820px;--d:0"></div>
+<div class="panel" data-flip="feature" style="left:0;top:0;width:620px;height:1080px"></div>
+<div style="position:absolute;left:96px;top:88px;width:440px;height:896px;display:flex;flex-direction:column;justify-content:space-between">
+  <p class="label tx">Projeto principal</p>
+  <div><p class="num-md tx" style="font-size:110px" data-count="21.0" data-dec="0" data-pre="R$ " data-suf=" bi">R$ 21 bi</p><p class="body tx" style="margin-top:20px">Klabin – Unidade Ortigueira (Puma I e II)</p></div>
+</div>
+<div class="content" style="left:620px">
+  <div><div class="topband"><div><p class="label tx">03 / 04 — Oportunidades</p><div class="m"><h2 class="headline sp" style="margin-top:14px">Projetos estruturantes</h2></div></div><p class="mono tx" style="text-align:right;max-width:520px"></p></div><div class="rule"></div></div>
+  <div style="margin-top:28px"><div class="rule soft"></div><div class="ledger tx" style="grid-template-columns:64px 1fr 300px"><p class="mono">01</p><p class="ledger-title" style="font-size:32px">Klabin – Unidade Ortigueira (Puma I e II)</p><p class="val" style="font-size:44px" data-count="21.0" data-dec="0" data-pre="R$ " data-suf=" bi">R$ 21 bi</p></div><div class="ledger tx" style="grid-template-columns:64px 1fr 300px"><p class="mono">02</p><p class="ledger-title" style="font-size:32px">Duplicação da BR-376 (Ortigueira–Imbaú, 27,4 km)</p><p class="val" style="font-size:44px" data-count="106.5" data-dec="1" data-pre="R$ " data-suf=" mi">R$ 106,5 mi</p></div><div class="ledger tx" style="grid-template-columns:64px 1fr 300px"><p class="mono">03</p><p class="ledger-title" style="font-size:32px">Usina Hidrelétrica Mauá – 361 MW</p><p class="val" style="font-size:30px">Energia / Compensação financeira</p></div><div class="ledger tx" style="grid-template-columns:64px 1fr 300px"><p class="mono">04</p><p class="ledger-title" style="font-size:32px">PR-340 – Estrada da Campina</p><p class="val" style="font-size:30px">Logística industrial</p></div><div class="ledger tx" style="grid-template-columns:64px 1fr 300px"><p class="mono">05</p><p class="ledger-title" style="font-size:32px">Cadeia do mel – 805 t/ano</p><p class="val" style="font-size:30px">Exportação</p></div></div>
+  <p class="mono tx" style="margin-top:28px">Fonte: Klabin · Motiva Paraná · Copel · Governo do Paraná / AEN (2026)</p>
+</div><p class="pagenum">10 / 14</p></section><section class="slide" data-kind="feature" data-label="Klabin Ortigueira" aria-label="Klabin Ortigueira">
+<div class="panel" data-flip="feature" style="left:0;top:0;width:960px;height:1080px"></div>
+<div class="bloom" style="left:1420px;top:640px;width:760px;height:760px;--d:0"></div>
+<div style="position:absolute;left:96px;top:88px;width:768px;height:896px;display:flex;flex-direction:column;justify-content:space-between">
+  <p class="label tx">03 / 04 — Empresa âncora</p>
+  <div><div class="m"><h2 class="display-md sp" style="font-size:176px">Klabin Ortigueira</h2></div>
+  <div class="rule" style="margin:44px 0 22px;width:240px"></div><p class="label tx" style="margin-bottom:26px">Investimento</p>
+  <p class="num-lg tx" style="font-size:180px" data-count="21.0" data-dec="0" data-pre="R$ " data-suf=" bi">R$ 21 bi</p></div>
+</div>
+<div style="position:absolute;left:1056px;top:88px;width:768px;height:896px;display:flex;flex-direction:column;justify-content:space-between">
+  <p class="lede tx">Unidade Ortigueira em operação desde 2016, com os projetos Puma I e II: 1,6 milhão de t/ano de celulose e 900 mil t/ano de papéis para embalagem. Em 2026, completa 10 anos.</p>
+  <div><div class="rule"></div><div class="strand tx" style="grid-template-columns:270px 1fr;align-items:baseline"><p class="num-sm" style="font-size:41px" data-count="2.5" data-dec="1" data-pre="~" data-suf=" mi t/ano">~2,5 mi t/ano</p><p class="body">de celulose e papéis</p></div><div class="strand tx" style="grid-template-columns:270px 1fr;align-items:baseline"><p class="num-sm" style="font-size:64px" data-count="2.0" data-dec="0" data-pre="~" data-suf=" mil">~2 mil</p><p class="body">empregos diretos</p></div><div class="strand tx" style="grid-template-columns:270px 1fr;align-items:baseline"><p class="num-sm" style="font-size:64px" data-count="40.0" data-dec="0" data-pre="" data-suf=" mil">40 mil</p><p class="body">trabalhadores nas obras do Puma I</p></div><div class="strand tx" style="grid-template-columns:270px 1fr;align-items:baseline"><p class="num-sm" style="font-size:64px" data-count="33.0" data-dec="0" data-pre="" data-suf=" mil">33 mil</p><p class="body">vagas diretas e indiretas no Puma II</p></div></div>
+  <p class="mono tx">Fonte: Klabin – 10 anos da Unidade Ortigueira (2026) · BNDES</p>
+</div><p class="pagenum">11 / 14</p></section><section class="slide" data-kind="feature" data-label="Duplicação da BR-376" aria-label="Duplicação da BR-376">
+<div class="panel" style="left:0;top:0;width:960px;height:1080px"></div>
+<div class="bloom" style="left:1420px;top:640px;width:760px;height:760px;--d:0"></div>
+<div style="position:absolute;left:96px;top:88px;width:768px;height:896px;display:flex;flex-direction:column;justify-content:space-between">
+  <p class="label tx">03 / 04 — Projeto em destaque</p>
+  <div><div class="m"><h2 class="display-md sp" style="font-size:165px">Duplicação da BR-376</h2></div>
+  <div class="rule" style="margin:44px 0 22px;width:240px"></div><p class="label tx" style="margin-bottom:26px">Investimento</p>
+  <p class="num-lg tx" style="font-size:139px" data-count="106.5" data-dec="1" data-pre="R$ " data-suf=" mi">R$ 106,5 mi</p></div>
+</div>
+<div style="position:absolute;left:1056px;top:88px;width:768px;height:896px;display:flex;flex-direction:column;justify-content:space-between">
+  <p class="lede tx">Pistas duplicadas entre Ortigueira e Imbaú, executadas pela concessionária Motiva Paraná, com mais capacidade e segurança em um dos principais corredores logísticos do Paraná.</p>
+  <div><div class="rule"></div><div class="strand tx" style="grid-template-columns:270px 1fr;align-items:baseline"><p class="num-sm" style="font-size:64px" data-count="27.4" data-dec="1" data-pre="" data-suf=" km">27,4 km</p><p class="body">de pistas duplicadas</p></div><div class="strand tx" style="grid-template-columns:270px 1fr;align-items:baseline"><p class="num-sm" style="font-size:38px">km 348,5–375,9</p><p class="body">trecho Ortigueira–Imbaú</p></div><div class="strand tx" style="grid-template-columns:270px 1fr;align-items:baseline"><p class="num-sm" style="font-size:41px">Motiva Paraná</p><p class="body">concessionária responsável</p></div></div>
+  <p class="mono tx">Fonte: Motiva Paraná – duplicação da BR-376 (2026)</p>
+</div><p class="pagenum">12 / 14</p></section><section class="slide" data-kind="divider" data-label="Seção 04 · Referências" aria-label="Seção 04 · Referências">
+<div class="bloom" style="left:1180px;top:-300px;width:1100px;height:1100px;--d:0"></div><div class="ember" style="left:-160px;top:760px;width:520px;height:520px"></div>
+<p class="rail fade">Seção 04 / 04 — Referências</p>
+<p class="jumbo odo-host" style="position:absolute;left:130px;top:150px" aria-label="04">04</p>
+<div style="position:absolute;left:1000px;top:150px;width:824px">
+  <p class="label tx">Seção 04 / 04</p>
+  <div class="m" style="margin-top:24px"><h2 class="display-md sp" style="font-size:170px">Referências</h2></div>
+  <p class="headline-sm it tx" style="margin-top:22px">Fontes consultadas</p>
+  <div class="rule" style="margin-top:48px"></div>
+  <div class="strand tx" style="padding:14px 0"><p class="strand-num">01</p><p class="strand-title" style="font-size:34px">Institutos e órgãos oficiais</p></div><div class="strand tx" style="padding:14px 0"><p class="strand-num">02</p><p class="strand-title" style="font-size:34px">Trabalho e emprego</p></div><div class="strand tx" style="padding:14px 0"><p class="strand-num">03</p><p class="strand-title" style="font-size:34px">Fontes setoriais e empresas</p></div>
+</div><p class="pagenum">13 / 14</p></section><section class="slide" data-kind="refs" data-label="Fontes consultadas" aria-label="Fontes consultadas">
+<div class="tiles"><div class="tile" style="grid-column:4 / 5;grid-row:1 / 3;opacity:0.4"></div><div class="tile" style="grid-column:1 / 2;grid-row:8 / 9;opacity:0.35"></div></div>
+<div class="bloom" style="left:560px;top:700px;width:1100px;height:760px;--d:0"></div>
+<div class="content">
+  <div><div class="topband"><div><p class="label tx">04 / 04 — Referências</p><div class="m"><h2 class="headline sp" style="margin-top:14px">Fontes consultadas</h2></div></div><p class="mono tx" style="text-align:right;max-width:520px"></p></div><div class="rule"></div></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:56px;margin-top:44px"><div><div class="fcell" style="margin-bottom:34px"><p class="label tx">Institutos e órgãos oficiais</p><p class="body-sm tx">IBGE – Censo Demográfico 2022; Estimativas da População 2026; PIB dos Municípios 2023; Pesquisa da Pecuária Municipal 2024.</p><p class="body-sm tx">Ipardes – Índice Ipardes de Desempenho Municipal; análise do PIB municipal 2023.</p><p class="body-sm tx">SICONFI / Tesouro Nacional – receitas e despesas municipais 2025.</p></div><div class="fcell" style="margin-bottom:34px"><p class="label tx">Infraestrutura, energia e logística</p><p class="body-sm tx">Motiva Paraná – duplicação da BR-376 (2026).</p><p class="body-sm tx">Copel – Usina Hidrelétrica Mauá.</p><p class="body-sm tx">Governo do Paraná / AEN.</p></div></div><div><div class="fcell" style="margin-bottom:34px"><p class="label tx">Trabalho e emprego</p><p class="body-sm tx">MTE / RAIS – vínculos ativos.</p><p class="body-sm tx">MTE / Novo Caged – competência outubro/2026.</p></div><div class="fcell" style="margin-bottom:34px"><p class="label tx">Empresas</p><p class="body-sm tx">Klabin – 10 anos da Unidade Ortigueira (2026).</p><p class="body-sm tx">BNDES – financiamento do Projeto Puma II.</p></div></div><div><div class="fcell" style="margin-bottom:34px"><p class="label tx">Agronegócio</p><p class="body-sm tx">Seab-PR / Deral – Valor Bruto da Produção Agropecuária 2023.</p></div><div class="fcell" style="margin-bottom:34px"><p class="label tx">Comércio exterior e região</p><p class="body-sm tx">MDIC / Comex Stat – exportações 2025.</p><p class="body-sm tx">AMCG – Associação dos Municípios dos Campos Gerais.</p></div></div></div>
+  <p class="headline-sm it tx" style="position:absolute;left:96px;bottom:96px;width:1500px;font-size:44px;line-height:1.15">Documento sintetizado para fins de apresentação institucional e captação de investimentos. Todos os dados são de fontes públicas e podem ser verificados junto às instituições emissoras.</p>
+</div><p class="pagenum">14 / 14</p></section></main>
 <div class="overview" aria-label="Todos os slides"></div>
-<nav class="ctl" aria-label="Navegação"><button id="b-prev" aria-label="Slide anterior">←</button><button id="b-next" aria-label="Próximo slide">→</button><button id="b-grid">Visão geral (G)</button><button id="b-fs">Tela cheia (F)</button><a class="menu-link" href="../index.html">Menu</a></nav>
-<div class="progress"></div>
-<script>/* Motor de motion — Panorama 2026 · Santa Maria do Oeste
-   Princípios (das skills de motion, adaptados a slides):
-   · Cada transição é escolhida pela relação entre os slides, não por variedade:
-       capa → seção ........ "explosão": os painéis da capa se afastam do centro
-       entrar numa seção ... "persiana": 12 lâminas (as colunas da grade) fecham e abrem
-       mesmo assunto ....... "push": desliza no sentido da navegação (volta = sentido contrário)
-       projetos ↔ destaque . "match cut": o painel do projeto principal viaja até virar o painel do destaque
-       referências / capa .. dissolve calmo
-   · Dentro do slide, uma ação principal e o resto responde:
-       1) painéis se revelam por máscara, a partir do lado em que estão (lê-se em ordem)
-       2) títulos entram letra a letra (ação principal), números contam, barras crescem
-       3) conteúdo dos painéis sobe logo depois (ação secundária); a marca 2×2 dá um estalo no fim
-   · Dados sem exagero: barras e contagens com ease-out, sem overshoot; valor final fica parado.
-   · Tudo cabe em ~1,4 s; nada fica em loop; com "reduzir movimento" vira troca simples. */
+<p class="hint">← / → · espaço · G visão geral</p>
+<nav class="ctl" aria-label="Navegação"><button id="b-prev" aria-label="Slide anterior">←</button><button id="b-next" aria-label="Próximo slide">→</button><button id="b-grid">Visão geral (G)</button><button id="b-fs">Tela cheia (F)</button><a href="../index.html">Menu</a></nav>
+<script>/* Motion — Panorama 2026 · versão Biennale Yellow
+   Linguagem: atmosférica e contida, como um catálogo impresso que "acende".
+   · Ordem dentro do slide: primeiro a atmosfera e a estrutura (brilho solar, painel amarelo,
+     blocos, filetes), só depois o texto: títulos sobem letra a letra, rótulos e parágrafos sobem
+     em sequência, números contam e barras crescem da esquerda (sem passar do ponto).
+   · Transições pela relação entre os slides:
+       entrar numa seção ...... uma lâmina de sol varre a tela e revela a seção
+       projetos → destaque .... o painel amarelo se alarga até virar o painel do destaque (match cut)
+       demais ................. dissolve com leve subida
+   · Voltar mostra o slide já completo. Se algo travar, o slide é levado ao estado final.
+   · "Reduzir movimento": troca simples, sem animação. */
 (() => {
   const stage = document.querySelector('.stage');
   const slides = [...stage.querySelectorAll('.slide')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const E = { out: 'cubic-bezier(.16,1,.3,1)', inOut: 'cubic-bezier(.77,0,.18,1)', in: 'cubic-bezier(.55,0,1,.45)', snap: 'cubic-bezier(.34,1.56,.64,1)' };
+  const E = { out: 'cubic-bezier(.16,1,.3,1)', inOut: 'cubic-bezier(.77,0,.18,1)', in: 'cubic-bezier(.55,0,1,.45)', soft: 'cubic-bezier(.33,0,.2,1)' };
+  const TXT = 420;
   let cur = -1, token = 0, busy = false, running = [];
-  const TXT = 470;   // o texto de um painel só começa quando o quadro já está ~85% revelado
-
   const play = (el, kf, o) => { const a = el.animate(kf, Object.assign({ fill: 'backwards' }, o)); running.push(a); return a; };
   const done = a => a.finished.catch(() => {});
-  const wait = ms => new Promise(r => setTimeout(r, ms));
 
-  // ---------- palco ----------
   function fit() {
     const s = Math.min(innerWidth / 1920, innerHeight / 1080);
     stage.style.transform = `translate(-50%,-50%) scale(${s})`;
@@ -183,29 +255,17 @@ body.grid .secbar { display: none; }
   }
   addEventListener('resize', fit);
 
-  // ---------- visão geral (feita antes de preparar os slides, com o estado final limpo) ----------
+  // visão geral, feita com o estado final limpo
   const ov = document.querySelector('.overview');
   slides.forEach((s, i) => {
     const t = document.createElement('div'); t.className = 'thumb'; t.tabIndex = 0; t.setAttribute('role', 'button');
     t.setAttribute('aria-label', `Slide ${i + 1}: ${s.dataset.label}`);
     const c = s.cloneNode(true); c.classList.remove('is-active'); c.removeAttribute('aria-label'); t.appendChild(c);
-    t.onclick = () => { grid(false); jump(i); }; t.onkeydown = e => { if (e.key === 'Enter') t.onclick(); };
+    t.onclick = () => { grid(false); go(i, true); }; t.onkeydown = ev => { if (ev.key === 'Enter') t.onclick(); };
     ov.appendChild(t);
   });
 
-  // ---------- barra de progresso por seção ----------
-  const secs = []; slides.forEach((s, i) => { const k = +s.dataset.sec; (secs[k] = secs[k] || []).push(i); });
-  const bar = document.createElement('div'); bar.className = 'secbar';
-  secs.forEach(list => { const b = document.createElement('b'); b.style.setProperty('--n', list.length); b.appendChild(document.createElement('i')); bar.appendChild(b); });
-  document.body.appendChild(bar);
-  function progress() {
-    secs.forEach((list, k) => {
-      const done = list.filter(i => i <= cur).length / list.length;
-      bar.children[k].firstChild.style.setProperty('--p', done);
-    });
-  }
-
-  // ---------- preparar títulos (letra a letra) e o número da seção (odômetro) ----------
+  // títulos letra a letra
   function split(el) {
     const text = el.textContent; el.setAttribute('aria-label', text);
     const frag = document.createDocumentFragment();
@@ -218,42 +278,27 @@ body.grid .secbar { display: none; }
     });
     el.textContent = ''; el.appendChild(frag);
   }
-  function odometer(el) {
-    const t = el.textContent.trim(); el.setAttribute('aria-label', t); el.textContent = '';
-    const wrap = document.createElement('span'); wrap.className = 'odo'; wrap.setAttribute('aria-hidden', 'true');
-    [...t].forEach(d => {
-      const col = document.createElement('span'); col.className = 'odo-col';
-      for (let r = 0; r < 2; r++) for (let n = 0; n < 10; n++) { const x = document.createElement('span'); x.textContent = n; col.appendChild(x); }
-      col.dataset.target = 10 + (+d); col.style.transform = `translateY(-${10 + (+d)}em)`;
-      wrap.appendChild(col);
-    });
-    el.appendChild(wrap);
-  }
   slides.forEach(s => {
     s.querySelectorAll('[data-count]').forEach(el => { el.dataset.final = el.textContent; });
-    s.querySelectorAll('.t-cover, .t-display, .t-title, .t-sub').forEach(split);
-    s.querySelectorAll('.t-ord').forEach(odometer);
+    s.querySelectorAll('.sp').forEach(split);
   });
 
-  // ---------- números que contam (pt-BR) ----------
+  // números (pt-BR)
   const fmt = (n, d) => n.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
   function countUp(el, delay, my) {
     const to = parseFloat(el.dataset.count), d = +el.dataset.dec || 0, pre = el.dataset.pre || '', suf = el.dataset.suf || '';
-    const final = pre + fmt(to, d) + suf;
-    if (reduce) { el.textContent = final; return; }
+    if (reduce) return;
     el.textContent = pre + fmt(0, d) + suf;
     const t0 = performance.now() + delay, dur = 650;
     const tick = now => {
-      if (my !== token) { el.textContent = final; return; }
-      const p = Math.min(1, Math.max(0, (now - t0) / dur)), e = 1 - Math.pow(1 - p, 4);
-      el.textContent = p >= 1 ? final : pre + fmt(to * e, d) + suf;
+      if (my !== token) { el.textContent = el.dataset.final; return; }
+      const p = Math.min(1, Math.max(0, (now - t0) / dur)), k = 1 - Math.pow(1 - p, 4);
+      el.textContent = p >= 1 ? el.dataset.final : pre + fmt(to * k, d) + suf;
       if (p < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
   }
 
-  // ---------- coreografia de entrada de um slide ----------
-  // Garantia: se alguma animação travar (aba em segundo plano, navegador lento), o slide termina no estado final.
   function settle(s, my, ms) {
     setTimeout(() => {
       if (my !== token) return;
@@ -261,137 +306,79 @@ body.grid .secbar { display: none; }
       s.querySelectorAll('[data-count]').forEach(el => { el.textContent = el.dataset.final; });
     }, ms);
   }
+
+  // coreografia de entrada
   function enter(s, base = 0, skip = null) {
     if (reduce) return;
-    const my = token;
-    settle(s, my, base + 2600);
-    const sr = s.getBoundingClientRect();
-    const panels = [...s.querySelectorAll('.frame > .p')].map(p => ({ p, r: p.getBoundingClientRect() }))
-      .sort((a, b) => (Math.round(a.r.top / 40) - Math.round(b.r.top / 40)) || (a.r.left - b.r.left));
-    panels.forEach(({ p, r }, k) => {
-      const d = base + k * 45; p.dataset.d = d;
-      if (p === skip) return;
-      const cx = (r.left + r.width / 2 - sr.left) / sr.width - .5, cy = (r.top + r.height / 2 - sr.top) / sr.height - .5;
-      let from;
-      if (r.width / sr.width > .9) from = 'inset(0 100% 0 0)';
-      else if (Math.abs(cx) >= Math.abs(cy) * 1.2) from = cx < 0 ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)';
-      else from = cy < 0 ? 'inset(0 0 100% 0)' : 'inset(100% 0 0 0)';
-      play(p, [{ clipPath: from }, { clipPath: 'inset(0 0 0 0)' }], { duration: 560, delay: d, easing: E.inOut });
-      rise(p, d + TXT);
+    const my = token; settle(s, my, base + 2600);
+    // 1) atmosfera e estrutura
+    s.querySelectorAll('.bloom').forEach((b, k) => play(b, [{ opacity: 0, transform: 'scale(.7)' }, { opacity: 1, transform: 'none' }], { duration: 1400, delay: base + k * 120, easing: E.soft }));
+    s.querySelectorAll('.ember').forEach(b => play(b, [{ opacity: 0 }, { opacity: 1 }], { duration: 1200, delay: base + 200, easing: 'ease-out' }));
+    s.querySelectorAll('.panel').forEach(p => { if (p !== skip) play(p, [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 650, delay: base, easing: E.inOut }); });
+    s.querySelectorAll('.tile').forEach((t, k) => play(t, [{ opacity: 0, transform: 'translateY(30px)' }, { transform: 'none' }], { duration: 700, delay: base + 80 + k * 90, easing: E.out }));
+    s.querySelectorAll('.rule, .fcell, .strand, .ledger').forEach((r, k) => {
+      if (r.classList.contains('rule')) play(r, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700, delay: base + 120 + k * 25, easing: E.inOut });
     });
-    // ação principal: título letra a letra, dentro da sua máscara
-    s.querySelectorAll('.t-cover, .t-display, .t-title, .t-sub').forEach((t, n) => {
-      const pd = +(t.closest('.p').dataset.d || base);
-      const chars = [...t.querySelectorAll('.c')], step = Math.min(18, 360 / Math.max(1, chars.length));
-      chars.forEach((c, j) => play(c, [{ transform: 'translateY(105%)', opacity: 0 }, { transform: 'none', opacity: 1 }],
-        { duration: 560, delay: pd + TXT + n * 90 + j * step, easing: E.out }));
+    // 2) texto, depois da estrutura
+    const t0 = base + TXT;
+    s.querySelectorAll('.sp').forEach((t, n) => {
+      const chars = [...t.querySelectorAll('.c')], step = Math.min(20, 380 / Math.max(1, chars.length));
+      chars.forEach((c, j) => play(c, [{ transform: 'translateY(102%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 640, delay: t0 + n * 100 + j * step, easing: E.out }));
     });
-    // odômetro: o número da seção gira até parar
-    s.querySelectorAll('.odo-col').forEach((col, k) => play(col, [{ transform: 'translateY(0)' }, { transform: `translateY(-${col.dataset.target}em)` }],
-      { duration: 750 + k * 150, delay: base + TXT, easing: E.out }));
-    // listas, linhas de tabela e destaques entram em sequência
-    s.querySelectorAll('.li, .tr, .bul, .refs li').forEach((el, k) => {
-      const pd = +(el.closest('.p').dataset.d || base);
-      play(el, [{ opacity: 0, transform: 'translateX(-28px)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: pd + TXT + 80 + k * 55, easing: E.out });
-    });
-    // dados: barras crescem do zero junto com o valor (sem overshoot)
-    s.querySelectorAll('.bar').forEach((b, k) => {
-      const pd = +(b.closest('.p').dataset.d || base);
-      play(b, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 650, delay: pd + TXT + k * 70, easing: E.out });
-    });
-    s.querySelectorAll('[data-count]').forEach(el => {
-      const p = el.closest('.p'); if (p === skip) return;
-      const bar = el.closest('.bar-col'); const k = bar ? [...bar.parentNode.children].indexOf(bar) : 0;
-      countUp(el, +(p.dataset.d || base) + TXT + k * 70, my);
-    });
-  }
-  // conteúdo de um painel sobe depois da máscara; a marca 2×2 fecha com um estalo
-  function rise(p, at) {
-    [...p.children].forEach((c, j) => {
-      if (c.classList.contains('mark')) { play(c, [{ transform: 'rotate(-90deg) scale(.5)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, delay: at + 300, easing: E.snap }); return; }
-      if (c.querySelector('.c, .odo') || c.matches('.buls, .rows')) return;
-      play(c, [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: at + j * 60, easing: E.out });
-    });
+    const txt = [...s.querySelectorAll('.tx')];
+    txt.forEach((el, k) => play(el, [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: t0 + 60 + Math.min(k, 18) * 45, easing: E.out }));
+    s.querySelectorAll('.fade').forEach(el => play(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 800, delay: t0, easing: 'ease-out' }));
+    s.querySelectorAll('.bar').forEach((b, k) => play(b, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 650, delay: t0 + 120 + k * 70, easing: E.out }));
+    s.querySelectorAll('[data-count]').forEach(el => { const k = txt.indexOf(el); countUp(el, t0 + 60 + Math.max(0, Math.min(k, 18)) * 45, my); });
+    // odômetro discreto no numeral da seção: sobe com desfoque leve
+    s.querySelectorAll('.odo-host').forEach(el => play(el, [{ opacity: 0, transform: 'translateY(60px)', filter: 'blur(14px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { duration: 1100, delay: base + 150, easing: E.out }));
   }
 
-  // ---------- transições entre slides ----------
+  // transições
   const show = s => slides.forEach(x => x.classList.toggle('is-active', x === s));
-  const stageRect = el => { const sr = stage.getBoundingClientRect(), k = sr.width / 1920, r = el.getBoundingClientRect(); return { x: (r.left - sr.left) / k, y: (r.top - sr.top) / k, w: r.width / k, h: r.height / k }; };
-
+  const rectIn = el => { const sr = stage.getBoundingClientRect(), k = sr.width / 1920, r = el.getBoundingClientRect(); return { x: (r.left - sr.left) / k, y: (r.top - sr.top) / k, w: r.width / k, h: r.height / k }; };
   const T = {
-    async push(from, to, dir, my) {
+    async dissolve(from, to, dir, my) {
       to.classList.add('is-active');
-      const a = play(from, [{ transform: 'none', opacity: 1 }, { transform: `translateX(${-7 * dir}%)`, opacity: 0 }], { duration: 380, easing: E.in, fill: 'forwards' });
-      play(to, [{ transform: `translateX(${7 * dir}%)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 560, delay: 120, easing: E.out });
-      if (dir > 0) enter(to, 160);   // ao voltar, o slide já chega completo
+      const a = play(from, [{ opacity: 1 }, { opacity: 0 }], { duration: 380, easing: 'ease-in', fill: 'forwards' });
+      play(to, [{ opacity: 0, transform: `translateY(${dir > 0 ? 24 : -24}px)` }, { opacity: 1, transform: 'none' }], { duration: 620, delay: 100, easing: E.out });
+      if (dir > 0) enter(to, 140);
       await done(a); if (my !== token) return;
       from.classList.remove('is-active'); a.cancel();
     },
-    async shutter(from, to, dir, my) {
-      const sh = document.createElement('div'); sh.className = 'shutter';
-      for (let k = 0; k < 12; k++) sh.appendChild(document.createElement('i'));
-      stage.appendChild(sh);
-      const bars = [...sh.children], order = k => (dir > 0 ? k : 11 - k);
-      const close = bars.map((b, k) => play(b, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 340, delay: order(k) * 20, easing: E.in, fill: 'forwards' }));
-      bars.forEach(b => b.style.transformOrigin = dir > 0 ? 'top' : 'bottom');
-      await done(close[close.length - 1]); await done(close[0]); if (my !== token) return sh.remove();
-      show(to); if (dir > 0) enter(to, 220);
-      const open = bars.map((b, k) => { b.style.transformOrigin = dir > 0 ? 'bottom' : 'top'; return play(b, [{ transform: 'scaleY(1)' }, { transform: 'scaleY(0)' }], { duration: 480, delay: order(k) * 20, easing: E.out, fill: 'forwards' }); });
-      await Promise.all(open.map(done)); sh.remove();
+    async sun(from, to, dir, my) {
+      const w = document.createElement('div'); w.className = 'wipe'; stage.appendChild(w);
+      const a = play(w, [{ transform: `translateX(${dir > 0 ? -100 : 100}%)` }, { transform: 'none' }], { duration: 520, easing: E.inOut, fill: 'forwards' });
+      await done(a); if (my !== token) return w.remove();
+      show(to); if (dir > 0) enter(to, 200);
+      const b = play(w, [{ transform: 'none' }, { transform: `translateX(${dir > 0 ? 100 : -100}%)` }], { duration: 620, easing: E.inOut, fill: 'forwards' });
+      await done(b); w.remove();
     },
-    async explode(from, to, dir, my) {
-      const sr = from.getBoundingClientRect();
-      const outs = [...from.querySelectorAll('.frame > .p')].map((p, k) => {
-        const r = p.getBoundingClientRect();
-        const cx = (r.left + r.width / 2 - sr.left) / sr.width - .5, cy = (r.top + r.height / 2 - sr.top) / sr.height - .5;
-        return play(p, [{ transform: 'none', opacity: 1 }, { transform: `translate(${cx * 260}px, ${cy * 260}px) scale(.9)`, opacity: 0 }], { duration: 440, delay: k * 35, easing: E.in, fill: 'forwards' });
-      });
-      await Promise.all(outs.map(done)); if (my !== token) return;
-      outs.forEach(a => a.cancel()); return T.shutterIn(to, dir, my);
-    },
-    async shutterIn(to, dir, my) { show(to); enter(to, 0); },
     async match(from, to, dir, my) {
       const src = from.querySelector('[data-flip]'), tgt = to.querySelector('[data-flip]');
       to.classList.add('is-active');
-      const a = stageRect(src), b = stageRect(tgt);
-      const clone = src.cloneNode(true); clone.removeAttribute('data-flip'); clone.classList.add('flip-clone');
+      const a = rectIn(src), b = rectIn(tgt);
+      const clone = document.createElement('div'); clone.className = 'flip-clone';
       Object.assign(clone.style, { left: a.x + 'px', top: a.y + 'px', width: a.w + 'px', height: a.h + 'px' });
-      stage.appendChild(clone);
-      tgt.style.visibility = 'hidden';
-      const c0 = getComputedStyle(src).backgroundColor, c1 = getComputedStyle(tgt).backgroundColor;
-      play(to, [{ opacity: 0 }, { opacity: 1 }], { duration: 380, delay: 120, easing: 'ease-out' });
-      const fo = play(from, [{ opacity: 1 }, { opacity: 0 }], { duration: 360, easing: E.in, fill: 'forwards' });
-      [...clone.children].forEach(c => play(c, [{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease-in', fill: 'forwards' }));
-      if (dir > 0) enter(to, 160, tgt);
-      const fly = play(clone, [{ left: a.x + 'px', top: a.y + 'px', width: a.w + 'px', height: a.h + 'px', backgroundColor: c0 },
-                               { left: b.x + 'px', top: b.y + 'px', width: b.w + 'px', height: b.h + 'px', backgroundColor: c1 }], { duration: 780, easing: E.inOut, fill: 'forwards' });
+      stage.appendChild(clone); tgt.style.visibility = 'hidden';
+      const fo = play(from, [{ opacity: 1 }, { opacity: 0 }], { duration: 340, easing: 'ease-in', fill: 'forwards' });
+      play(to, [{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 120, easing: 'ease-out' });
+      if (dir > 0) enter(to, 380, tgt);
+      const fly = play(clone, [{ left: a.x + 'px', top: a.y + 'px', width: a.w + 'px', height: a.h + 'px' },
+                               { left: b.x + 'px', top: b.y + 'px', width: b.w + 'px', height: b.h + 'px' }], { duration: 760, easing: E.inOut, fill: 'forwards' });
       await done(fo); if (my !== token) { clone.remove(); tgt.style.visibility = ''; return; }
       from.classList.remove('is-active'); fo.cancel();
       await done(fly); tgt.style.visibility = ''; clone.remove();
-      if (my !== token) return;
-      if (dir > 0) { rise(tgt, 0); tgt.querySelectorAll('[data-count]').forEach(el => countUp(el, 80, my)); }
-    },
-    async fade(from, to, dir, my) {
-      to.classList.add('is-active');
-      const a = play(from, [{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: 'ease-in', fill: 'forwards' });
-      play(to, [{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: 120, easing: 'ease-out' });
-      if (dir > 0) enter(to, 160);
-      await done(a); if (my !== token) return;
-      from.classList.remove('is-active'); a.cancel();
     },
   };
   function pick(from, to, dir) {
-    if (from.dataset.kind === 'cover' && dir > 0) return 'explode';
-    if (to.dataset.kind === 'divider') return 'shutter';
+    if (to.dataset.kind === 'divider' && dir > 0) return 'sun';
     if (from.querySelector('[data-flip]') && to.querySelector('[data-flip]')) return 'match';
-    if (to.dataset.kind === 'refs' || to.dataset.kind === 'cover') return 'fade';
-    return 'push';
+    return 'dissolve';
   }
-
-  // ---------- navegação ----------
   function reset() {
     running.forEach(a => { try { a.cancel(); } catch (e) {} }); running = [];
-    stage.querySelectorAll('.shutter, .flip-clone').forEach(n => n.remove());
+    stage.querySelectorAll('.wipe, .flip-clone').forEach(n => n.remove());
     stage.querySelectorAll('[data-flip]').forEach(n => n.style.visibility = '');
     stage.querySelectorAll('[data-count]').forEach(el => { el.textContent = el.dataset.final; });
   }
@@ -399,16 +386,13 @@ body.grid .secbar { display: none; }
     i = Math.max(0, Math.min(slides.length - 1, i));
     if (i === cur) return;
     const from = slides[cur], to = slides[i], dir = i > cur ? 1 : -1;
-    const my = ++token;
-    cur = i; progress();
+    const my = ++token; cur = i;
     try { if (location.protocol !== 'about:') history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
-    // navegação rápida (tecla durante uma transição) ou "reduzir movimento": troca direta
-    if (!from || busy || instant || reduce) { reset(); show(to); if (!from || dir > 0) enter(to, 0); busy = false; return; }
+    if (!from || busy || instant || reduce) { reset(); show(to); if (!from || (dir > 0 && !instant)) enter(to, 0); busy = false; return; }
     reset(); busy = true;
     await T[pick(from, to, dir)](from, to, dir, my);
     if (my === token) busy = false;
   }
-  const jump = i => go(i, true);
   const next = () => go(cur + 1), prev = () => go(cur - 1);
 
   const grid = on => { document.body.classList.toggle('grid', on); if (on) fit(); };
@@ -418,20 +402,20 @@ body.grid .secbar { display: none; }
   document.getElementById('b-next').onclick = next;
   document.getElementById('b-grid').onclick = () => grid(!isGrid());
   document.getElementById('b-fs').onclick = fs;
-  addEventListener('keydown', e => {
-    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key) && !isGrid()) { e.preventDefault(); next(); }
-    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key) && !isGrid()) { e.preventDefault(); prev(); }
-    else if (e.key === 'Home') jump(0); else if (e.key === 'End') jump(slides.length - 1);
-    else if (e.key === 'g' || e.key === 'G') grid(!isGrid());
-    else if (e.key === 'f' || e.key === 'F') fs();
-    else if (e.key === 'Escape') grid(false);
+  addEventListener('keydown', ev => {
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(ev.key) && !isGrid()) { ev.preventDefault(); next(); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(ev.key) && !isGrid()) { ev.preventDefault(); prev(); }
+    else if (ev.key === 'Home') go(0, true); else if (ev.key === 'End') go(slides.length - 1, true);
+    else if (ev.key === 'g' || ev.key === 'G') grid(!isGrid());
+    else if (ev.key === 'f' || ev.key === 'F') fs();
+    else if (ev.key === 'Escape') grid(false);
   });
   let lock = 0;
-  addEventListener('wheel', e => { if (isGrid()) return; const now = Date.now(); if (now - lock < 1000 || Math.abs(e.deltaY) < 20) return; lock = now; e.deltaY > 0 ? next() : prev(); }, { passive: true });
+  addEventListener('wheel', ev => { if (isGrid()) return; const now = Date.now(); if (now - lock < 1000 || Math.abs(ev.deltaY) < 20) return; lock = now; ev.deltaY > 0 ? next() : prev(); }, { passive: true });
   let tx = null;
-  addEventListener('touchstart', e => tx = e.touches[0].clientX, { passive: true });
-  addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) dx < 0 ? next() : prev(); tx = null; });
-  stage.addEventListener('click', e => { if (!e.target.closest('button, a')) next(); });
+  addEventListener('touchstart', ev => tx = ev.touches[0].clientX, { passive: true });
+  addEventListener('touchend', ev => { if (tx === null) return; const dx = ev.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) dx < 0 ? next() : prev(); tx = null; });
+  stage.addEventListener('click', ev => { if (!ev.target.closest('button, a')) next(); });
 
   fit();
   let h = NaN; try { h = parseInt(location.hash.slice(1)); } catch (e) {}
