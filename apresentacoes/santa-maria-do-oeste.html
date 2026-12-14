@@ -169,6 +169,7 @@ body.grid .secbar { display: none; }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const E = { out: 'cubic-bezier(.16,1,.3,1)', inOut: 'cubic-bezier(.77,0,.18,1)', in: 'cubic-bezier(.55,0,1,.45)', snap: 'cubic-bezier(.34,1.56,.64,1)' };
   let cur = -1, token = 0, busy = false, running = [];
+  const TXT = 470;   // o texto de um painel só começa quando o quadro já está ~85% revelado
 
   const play = (el, kf, o) => { const a = el.animate(kf, Object.assign({ fill: 'backwards' }, o)); running.push(a); return a; };
   const done = a => a.finished.catch(() => {});
@@ -229,6 +230,7 @@ body.grid .secbar { display: none; }
     el.appendChild(wrap);
   }
   slides.forEach(s => {
+    s.querySelectorAll('[data-count]').forEach(el => { el.dataset.final = el.textContent; });
     s.querySelectorAll('.t-cover, .t-display, .t-title, .t-sub').forEach(split);
     s.querySelectorAll('.t-ord').forEach(odometer);
   });
@@ -240,7 +242,7 @@ body.grid .secbar { display: none; }
     const final = pre + fmt(to, d) + suf;
     if (reduce) { el.textContent = final; return; }
     el.textContent = pre + fmt(0, d) + suf;
-    const t0 = performance.now() + delay, dur = 1200;
+    const t0 = performance.now() + delay, dur = 650;
     const tick = now => {
       if (my !== token) { el.textContent = final; return; }
       const p = Math.min(1, Math.max(0, (now - t0) / dur)), e = 1 - Math.pow(1 - p, 4);
@@ -251,55 +253,64 @@ body.grid .secbar { display: none; }
   }
 
   // ---------- coreografia de entrada de um slide ----------
+  // Garantia: se alguma animação travar (aba em segundo plano, navegador lento), o slide termina no estado final.
+  function settle(s, my, ms) {
+    setTimeout(() => {
+      if (my !== token) return;
+      s.getAnimations({ subtree: true }).forEach(a => { try { a.finish(); } catch (e) {} });
+      s.querySelectorAll('[data-count]').forEach(el => { el.textContent = el.dataset.final; });
+    }, ms);
+  }
   function enter(s, base = 0, skip = null) {
     if (reduce) return;
     const my = token;
+    settle(s, my, base + 2600);
     const sr = s.getBoundingClientRect();
     const panels = [...s.querySelectorAll('.frame > .p')].map(p => ({ p, r: p.getBoundingClientRect() }))
       .sort((a, b) => (Math.round(a.r.top / 40) - Math.round(b.r.top / 40)) || (a.r.left - b.r.left));
     panels.forEach(({ p, r }, k) => {
-      const d = base + k * 55; p.dataset.d = d;
+      const d = base + k * 45; p.dataset.d = d;
       if (p === skip) return;
       const cx = (r.left + r.width / 2 - sr.left) / sr.width - .5, cy = (r.top + r.height / 2 - sr.top) / sr.height - .5;
       let from;
       if (r.width / sr.width > .9) from = 'inset(0 100% 0 0)';
       else if (Math.abs(cx) >= Math.abs(cy) * 1.2) from = cx < 0 ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)';
       else from = cy < 0 ? 'inset(0 0 100% 0)' : 'inset(100% 0 0 0)';
-      play(p, [{ clipPath: from }, { clipPath: 'inset(0 0 0 0)' }], { duration: 640, delay: d, easing: E.inOut });
-      rise(p, d + 260);
+      play(p, [{ clipPath: from }, { clipPath: 'inset(0 0 0 0)' }], { duration: 560, delay: d, easing: E.inOut });
+      rise(p, d + TXT);
     });
     // ação principal: título letra a letra, dentro da sua máscara
     s.querySelectorAll('.t-cover, .t-display, .t-title, .t-sub').forEach((t, n) => {
       const pd = +(t.closest('.p').dataset.d || base);
-      const chars = [...t.querySelectorAll('.c')], step = Math.min(24, 520 / Math.max(1, chars.length));
+      const chars = [...t.querySelectorAll('.c')], step = Math.min(18, 360 / Math.max(1, chars.length));
       chars.forEach((c, j) => play(c, [{ transform: 'translateY(105%)', opacity: 0 }, { transform: 'none', opacity: 1 }],
-        { duration: 700, delay: pd + 160 + n * 110 + j * step, easing: E.out }));
+        { duration: 560, delay: pd + TXT + n * 90 + j * step, easing: E.out }));
     });
     // odômetro: o número da seção gira até parar
     s.querySelectorAll('.odo-col').forEach((col, k) => play(col, [{ transform: 'translateY(0)' }, { transform: `translateY(-${col.dataset.target}em)` }],
-      { duration: 1100 + k * 200, delay: base + 120, easing: E.out }));
+      { duration: 750 + k * 150, delay: base + TXT, easing: E.out }));
     // listas, linhas de tabela e destaques entram em sequência
     s.querySelectorAll('.li, .tr, .bul, .refs li').forEach((el, k) => {
       const pd = +(el.closest('.p').dataset.d || base);
-      play(el, [{ opacity: 0, transform: 'translateX(-28px)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: pd + 380 + k * 70, easing: E.out });
+      play(el, [{ opacity: 0, transform: 'translateX(-28px)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: pd + TXT + 80 + k * 55, easing: E.out });
     });
     // dados: barras crescem do zero junto com o valor (sem overshoot)
     s.querySelectorAll('.bar').forEach((b, k) => {
       const pd = +(b.closest('.p').dataset.d || base);
-      play(b, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 1100, delay: pd + 420 + k * 110, easing: E.out });
+      play(b, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 650, delay: pd + TXT + k * 70, easing: E.out });
     });
     s.querySelectorAll('[data-count]').forEach(el => {
       const p = el.closest('.p'); if (p === skip) return;
       const bar = el.closest('.bar-col'); const k = bar ? [...bar.parentNode.children].indexOf(bar) : 0;
-      countUp(el, +(p.dataset.d || base) + 420 + k * 110, my);
+      countUp(el, +(p.dataset.d || base) + TXT + k * 70, my);
     });
   }
   // conteúdo de um painel sobe depois da máscara; a marca 2×2 fecha com um estalo
   function rise(p, at) {
     [...p.children].forEach((c, j) => {
-      if (c.classList.contains('mark')) { play(c, [{ transform: 'rotate(-90deg) scale(.5)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300, delay: at + 420, easing: E.snap }); return; }
+      if (c.classList.contains('mark')) { play(c, [{ transform: 'rotate(-90deg) scale(.5)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, delay: at + 300, easing: E.snap }); return; }
       if (c.querySelector('.c, .odo') || c.matches('.buls, .rows')) return;
-      play(c, [{ opacity: 0, transform: 'translateY(22px)' }, { opacity: 1, transform: 'none' }], { duration: 620, delay: at + j * 70, easing: E.out });
+      play(c, [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: at + j * 60, easing: E.out });
     });
   }
 
@@ -310,9 +321,9 @@ body.grid .secbar { display: none; }
   const T = {
     async push(from, to, dir, my) {
       to.classList.add('is-active');
-      const a = play(from, [{ transform: 'none', opacity: 1 }, { transform: `translateX(${-7 * dir}%)`, opacity: 0 }], { duration: 420, easing: E.in, fill: 'forwards' });
-      play(to, [{ transform: `translateX(${7 * dir}%)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 640, delay: 140, easing: E.out });
-      enter(to, 200);
+      const a = play(from, [{ transform: 'none', opacity: 1 }, { transform: `translateX(${-7 * dir}%)`, opacity: 0 }], { duration: 380, easing: E.in, fill: 'forwards' });
+      play(to, [{ transform: `translateX(${7 * dir}%)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 560, delay: 120, easing: E.out });
+      if (dir > 0) enter(to, 160);   // ao voltar, o slide já chega completo
       await done(a); if (my !== token) return;
       from.classList.remove('is-active'); a.cancel();
     },
@@ -324,7 +335,7 @@ body.grid .secbar { display: none; }
       const close = bars.map((b, k) => play(b, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 340, delay: order(k) * 20, easing: E.in, fill: 'forwards' }));
       bars.forEach(b => b.style.transformOrigin = dir > 0 ? 'top' : 'bottom');
       await done(close[close.length - 1]); await done(close[0]); if (my !== token) return sh.remove();
-      show(to); enter(to, 220);
+      show(to); if (dir > 0) enter(to, 220);
       const open = bars.map((b, k) => { b.style.transformOrigin = dir > 0 ? 'bottom' : 'top'; return play(b, [{ transform: 'scaleY(1)' }, { transform: 'scaleY(0)' }], { duration: 480, delay: order(k) * 20, easing: E.out, fill: 'forwards' }); });
       await Promise.all(open.map(done)); sh.remove();
     },
@@ -351,21 +362,20 @@ body.grid .secbar { display: none; }
       play(to, [{ opacity: 0 }, { opacity: 1 }], { duration: 380, delay: 120, easing: 'ease-out' });
       const fo = play(from, [{ opacity: 1 }, { opacity: 0 }], { duration: 360, easing: E.in, fill: 'forwards' });
       [...clone.children].forEach(c => play(c, [{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease-in', fill: 'forwards' }));
-      enter(to, 160, tgt);
+      if (dir > 0) enter(to, 160, tgt);
       const fly = play(clone, [{ left: a.x + 'px', top: a.y + 'px', width: a.w + 'px', height: a.h + 'px', backgroundColor: c0 },
                                { left: b.x + 'px', top: b.y + 'px', width: b.w + 'px', height: b.h + 'px', backgroundColor: c1 }], { duration: 780, easing: E.inOut, fill: 'forwards' });
       await done(fo); if (my !== token) { clone.remove(); tgt.style.visibility = ''; return; }
       from.classList.remove('is-active'); fo.cancel();
       await done(fly); tgt.style.visibility = ''; clone.remove();
       if (my !== token) return;
-      rise(tgt, 0);
-      tgt.querySelectorAll('[data-count]').forEach(el => countUp(el, 80, my));
+      if (dir > 0) { rise(tgt, 0); tgt.querySelectorAll('[data-count]').forEach(el => countUp(el, 80, my)); }
     },
     async fade(from, to, dir, my) {
       to.classList.add('is-active');
       const a = play(from, [{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: 'ease-in', fill: 'forwards' });
       play(to, [{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: 120, easing: 'ease-out' });
-      enter(to, 160);
+      if (dir > 0) enter(to, 160);
       await done(a); if (my !== token) return;
       from.classList.remove('is-active'); a.cancel();
     },
@@ -383,6 +393,7 @@ body.grid .secbar { display: none; }
     running.forEach(a => { try { a.cancel(); } catch (e) {} }); running = [];
     stage.querySelectorAll('.shutter, .flip-clone').forEach(n => n.remove());
     stage.querySelectorAll('[data-flip]').forEach(n => n.style.visibility = '');
+    stage.querySelectorAll('[data-count]').forEach(el => { el.textContent = el.dataset.final; });
   }
   async function go(i, instant) {
     i = Math.max(0, Math.min(slides.length - 1, i));
@@ -392,7 +403,7 @@ body.grid .secbar { display: none; }
     cur = i; progress();
     try { if (location.protocol !== 'about:') history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
     // navegação rápida (tecla durante uma transição) ou "reduzir movimento": troca direta
-    if (!from || busy || instant || reduce) { reset(); show(to); enter(to, 0); busy = false; return; }
+    if (!from || busy || instant || reduce) { reset(); show(to); if (!from || dir > 0) enter(to, 0); busy = false; return; }
     reset(); busy = true;
     await T[pick(from, to, dir)](from, to, dir, my);
     if (my === token) busy = false;
