@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panorama Socioeconômico 2026 — Municípios do Paraná</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { min-height: 100vh; background: #E6E7EC; color: #111827; font-family: 'Space Grotesk', Arial, sans-serif; padding: 24px; }
+  .wrap { max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .mono { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+  header { grid-column: 1 / -1; background: #111827; color: #F5F4EF; padding: 32px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+  header h1 { margin: 12px 0 0; font-size: clamp(40px, 6vw, 88px); line-height: .9; letter-spacing: -.04em; text-transform: uppercase; }
+  header p { margin: 0; max-width: 420px; font-size: 18px; line-height: 1.4; opacity: .8; }
+  .card { display: flex; flex-direction: column; gap: 12px; }
+  .open { flex: 1; display: flex; flex-direction: column; gap: 28px; padding: 28px; min-height: 520px; background: var(--ink); color: var(--paper); text-decoration: none; position: relative; overflow: hidden; }
+  .open::after { content: ""; position: absolute; inset: 0; background: var(--cob); transform: scaleY(0); transform-origin: bottom; transition: transform .5s cubic-bezier(.77,0,.18,1); z-index: 0; }
+  .open > * { position: relative; z-index: 1; }
+  .open:hover::after, .open:focus-visible::after { transform: scaleY(1); }
+  .open:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; color: var(--sky); }
+  .mark { width: 28px; height: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; transition: transform .4s cubic-bezier(.34,1.56,.64,1); }
+  .mark i { background: currentColor; } .mark i:nth-child(2), .mark i:nth-child(3) { background: transparent; }
+  .open:hover .mark { transform: rotate(90deg); }
+  h2 { margin: 0; font-size: clamp(40px, 4.4vw, 68px); line-height: .88; letter-spacing: -.045em; text-transform: uppercase; }
+  dl { margin: auto 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  dl div { border-top: 1.5px solid color-mix(in srgb, var(--paper) 35%, transparent); padding-top: 10px; }
+  dl .hero { grid-column: 1 / -1; }
+  dt { opacity: .75; } dd { margin: 6px 0 0; font-weight: 700; font-size: 34px; letter-spacing: -.03em; text-transform: uppercase; }
+  dl .hero dd { font-size: 56px; color: var(--sky); transition: color .3s; }
+  .open:hover dl .hero dd { color: var(--paper); }
+  .cta { font-weight: 700; font-size: 20px; text-transform: uppercase; letter-spacing: -.01em; }
+  .cta span { display: inline-block; transition: transform .3s cubic-bezier(.16,1,.3,1); }
+  .open:hover .cta span { transform: translateX(8px); }
+  .pdfs { margin: 0; display: flex; gap: 8px; align-items: center; background: #F5F4EF; padding: 12px 16px; flex-wrap: wrap; }
+  .pdfs a { color: var(--ink); font-weight: 700; text-decoration: none; padding: 6px 10px; border: 1.5px solid var(--ink); font-size: 15px; }
+  .pdfs a:hover, .pdfs a:focus-visible { background: var(--ink); color: var(--paper); outline: none; }
+  footer { grid-column: 1 / -1; background: #F5F4EF; padding: 16px 20px; font-size: 15px; line-height: 1.5; }
+  @keyframes reveal { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+  header, .card { animation: reveal .7s cubic-bezier(.77,0,.18,1) both; animation-delay: calc(var(--i, -1) * 90ms + 150ms); }
+  .open > * { animation: rise .6s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(var(--i, 0) * 90ms + 550ms); }
+  @media (max-width: 960px) { .wrap { grid-template-columns: 1fr; } .open { min-height: 0; } }
+  @media (prefers-reduced-motion: reduce) { *, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div><span class="mono" style="color:#9CA3AF">Edição 2026 · Paraná</span><h1>Panorama<br>socioeconômico</h1></div>
+    <p>Indicadores, base produtiva e oportunidades de investimento de três municípios paranaenses. Escolha uma apresentação.</p>
+  </header>
+
+  <article class="card" style="--ink:#0F2A1D;--cob:#1E7046;--sky:#9FD1A9;--paper:#F4F5EF;--i:0">
+    <a class="open" href="apresentacoes/santa-maria-do-oeste.html" aria-label="Abrir a apresentação de Santa Maria do Oeste">
+      <div class="top"><span class="mono">01 · Região Central do Paraná</span><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <h2>Santa Maria<br>do Oeste</h2>
+      <dl>
+        <div><dt class="mono">Habitantes · 2026</dt><dd>9.786</dd></div>
+        <div><dt class="mono">PIB municipal · 2023</dt><dd>R$ 353 mi</dd></div>
+        <div class="hero"><dt class="mono">Valor adicionado · vem da agropecuária</dt><dd>52,2%</dd></div>
+      </dl>
+      <span class="cta">Abrir apresentação <span aria-hidden="true">→</span></span>
+    </a>
+    <p class="pdfs"><span class="mono">PDF</span><a href="pdf/santa-maria-do-oeste-a4-paisagem.pdf">A4 paisagem</a><a href="pdf/santa-maria-do-oeste-a4-vertical.pdf">A4 vertical</a></p>
+  </article>
+  <article class="card" style="--ink:#0E1B3D;--cob:#2340B8;--sky:#8FB0E8;--paper:#F5F4EF;--i:1">
+    <a class="open" href="apresentacoes/ortigueira.html" aria-label="Abrir a apresentação de Ortigueira">
+      <div class="top"><span class="mono">02 · Campos Gerais · Paraná</span><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <h2>Ortigueira</h2>
+      <dl>
+        <div><dt class="mono">Habitantes · 2026</dt><dd>24.808</dd></div>
+        <div><dt class="mono">PIB municipal · 2023</dt><dd>R$ 3,6 bi</dd></div>
+        <div class="hero"><dt class="mono">PIB per capita · do Paraná</dt><dd>4º</dd></div>
+      </dl>
+      <span class="cta">Abrir apresentação <span aria-hidden="true">→</span></span>
+    </a>
+    <p class="pdfs"><span class="mono">PDF</span><a href="pdf/ortigueira-a4-paisagem.pdf">A4 paisagem</a><a href="pdf/ortigueira-a4-vertical.pdf">A4 vertical</a></p>
+  </article>
+  <article class="card" style="--ink:#3A1606;--cob:#B13A0A;--sky:#F5B07A;--paper:#F7F3ED;--i:2">
+    <a class="open" href="apresentacoes/rio-branco-do-sul.html" aria-label="Abrir a apresentação de Rio Branco do Sul">
+      <div class="top"><span class="mono">03 · Região Metropolitana de Curitiba</span><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <h2>Rio Branco<br>do Sul</h2>
+      <dl>
+        <div><dt class="mono">Habitantes · 2026</dt><dd>40.745</dd></div>
+        <div><dt class="mono">PIB municipal · 2023</dt><dd>R$ 1,9 bi</dd></div>
+        <div class="hero"><dt class="mono">Novos empregos · formais em 2026</dt><dd>+502</dd></div>
+      </dl>
+      <span class="cta">Abrir apresentação <span aria-hidden="true">→</span></span>
+    </a>
+    <p class="pdfs"><span class="mono">PDF</span><a href="pdf/rio-branco-do-sul-a4-paisagem.pdf">A4 paisagem</a><a href="pdf/rio-branco-do-sul-a4-vertical.pdf">A4 vertical</a></p>
+  </article>
+  <footer class="mono">Navegação nas apresentações: setas, rolagem, clique ou toque · G = visão geral · F = tela cheia</footer>
+</main>
+</body>
+</html>
