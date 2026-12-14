@@ -2,13 +2,13 @@
 
 Apresentações institucionais em HTML (estilo Neo Grid) de três municípios paranaenses, com indicadores econômicos, base produtiva e oportunidades de investimento.
 
-| Município | Cor de destaque | Apresentação | Outros formatos |
+| Município | Cor de destaque | Apresentação | PDFs |
 |---|---|---|---|
-| Santa Maria do Oeste | amarelo | [apresentacoes/santa-maria-do-oeste.html](apresentacoes/santa-maria-do-oeste.html) | [Neo Grid](apresentacoes/neo-grid/santa-maria-do-oeste.html) · [PDF paisagem](pdf/santa-maria-do-oeste-a4-paisagem.pdf) · [PDF vertical](pdf/santa-maria-do-oeste-a4-vertical.pdf) |
-| Ortigueira | azul-céu | [apresentacoes/ortigueira.html](apresentacoes/ortigueira.html) | [Neo Grid](apresentacoes/neo-grid/ortigueira.html) · [PDF paisagem](pdf/ortigueira-a4-paisagem.pdf) · [PDF vertical](pdf/ortigueira-a4-vertical.pdf) |
-| Rio Branco do Sul | laranja | [apresentacoes/rio-branco-do-sul.html](apresentacoes/rio-branco-do-sul.html) | [Neo Grid](apresentacoes/neo-grid/rio-branco-do-sul.html) · [PDF paisagem](pdf/rio-branco-do-sul-a4-paisagem.pdf) · [PDF vertical](pdf/rio-branco-do-sul-a4-vertical.pdf) |
+| Santa Maria do Oeste | amarelo | [Biennale](apresentacoes/santa-maria-do-oeste.html) · [Neo Grid](apresentacoes/neo-grid/santa-maria-do-oeste.html) | [A4 paisagem](pdf/santa-maria-do-oeste-a4-paisagem.pdf) · [A4 vertical](pdf/santa-maria-do-oeste-a4-vertical.pdf) |
+| Ortigueira | azul-céu | [Biennale](apresentacoes/ortigueira.html) · [Neo Grid](apresentacoes/neo-grid/ortigueira.html) | [A4 paisagem](pdf/ortigueira-a4-paisagem.pdf) · [A4 vertical](pdf/ortigueira-a4-vertical.pdf) |
+| Rio Branco do Sul | laranja | [Biennale](apresentacoes/rio-branco-do-sul.html) · [Neo Grid](apresentacoes/neo-grid/rio-branco-do-sul.html) | [A4 paisagem](pdf/rio-branco-do-sul-a4-paisagem.pdf) · [A4 vertical](pdf/rio-branco-do-sul-a4-vertical.pdf) |
 
-As apresentações principais usam o sistema visual **Biennale Yellow** (papel, uma cor de tinta, Instrument Serif e brilhos de cor), cada município com sua cor de destaque. A versão anterior, no estilo **Neo Grid**, continua em `apresentacoes/neo-grid/`. Os PDFs ainda são da versão Neo Grid.
+Há dois designs: **Biennale Yellow** (principal: papel, uma cor de tinta, Instrument Serif e brilhos de cor, cada município com sua cor de destaque) e **Neo Grid** (grade de painéis). No menu, o seletor "Design" troca as apresentações e os PDFs de todos os cartões (a escolha fica salva no navegador). Dentro de cada apresentação, o botão "Design" no canto inferior direito troca para o outro visual mantendo o slide atual. Os PDFs do Neo Grid ficam em `pdf/neo-grid/`.
 
 Abra o `index.html` para o menu com as três apresentações. Para publicar como site: Settings → Pages → branch `main`, pasta `/ (root)`.
 
