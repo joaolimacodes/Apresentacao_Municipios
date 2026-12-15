@@ -8,59 +8,112 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/400-italic.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
 <style>
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  body { min-height: 100vh; background: #E9E5DB; color: #1B2566; font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; padding: clamp(24px, 4vw, 64px); position: relative; overflow-x: hidden; }
-  body::before { content: ""; position: absolute; left: 20%; top: -20vh; width: 70vw; height: 70vw; border-radius: 50%; pointer-events: none;
-    background: radial-gradient(closest-side, rgba(241,238,46,.55), rgba(240,218,124,.18) 60%, rgba(233,229,219,0) 90%); }
-  .wrap { position: relative; max-width: 1440px; margin: 0 auto; }
-  .label { font-weight: 600; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; }
-  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; padding-bottom: 24px; border-bottom: 1px solid #1B2566; }
-  h1 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(56px, 9vw, 150px); line-height: .86; letter-spacing: -.02em; margin: 14px 0 0; }
-  h1 em { font-style: italic; }
-  header p { margin: 0; font-size: 17px; line-height: 1.55; }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 2.4vw, 40px); margin-top: 40px; }
-  .card { display: flex; flex-direction: column; }
-  .open { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 26px; padding: 28px 0 24px; border-top: 1px solid var(--ink); color: var(--ink); text-decoration: none; min-height: 480px; }
-  .open::before { content: ""; position: absolute; inset: 0 -18px; background: var(--sun); transform: scaleX(0); transform-origin: left; transition: transform .6s cubic-bezier(.77,0,.18,1); }
-  .open > * { position: relative; }
-  .open:hover::before, .open:focus-visible::before { transform: scaleX(1); }
-  .open { overflow: visible; outline: none; }
-  .open:focus-visible { box-shadow: inset 0 0 0 2px var(--ink); }
-  .bloom { position: absolute; right: -30%; top: -10%; width: 90%; aspect-ratio: 1; border-radius: 50%;
-    background: radial-gradient(closest-side, rgba(var(--rgb),.85), rgba(var(--rgb),.35) 45%, rgba(var(--rgb),0) 88%); transition: opacity .4s; }
-  .open:hover .bloom { opacity: 0; }
-  h2 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(48px, 5vw, 84px); line-height: .88; letter-spacing: -.02em; margin: 0; }
-  dl { margin: auto 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
-  dl div { border-top: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); padding: 10px 0; }
-  dl .hero { grid-column: 1 / -1; }
-  dd { margin: 6px 0 0; font-family: 'Instrument Serif', Georgia, serif; font-size: 38px; line-height: 1; letter-spacing: -.01em; }
-  dl .hero dd { font-size: 64px; }
-  .cta { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 28px; }
-  .cta span { display: inline-block; transition: transform .3s cubic-bezier(.16,1,.3,1); }
-  .open:hover .cta span { transform: translateX(8px); }
-  .more { margin: 0; padding-top: 14px; border-top: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; color: var(--ink); }
-  .more a { color: var(--ink); font-size: 15px; text-underline-offset: 3px; }
-  .more a:hover { text-decoration-thickness: 2px; }
-  .side { display: flex; flex-direction: column; gap: 22px; max-width: 380px; }
-  .switch { display: flex; align-items: center; gap: 0; border: 1px solid #1B2566; align-self: flex-start; }
-  .switch .label { padding: 0 14px; }
-  .switch button { font: 400 22px/1 'Instrument Serif', Georgia, serif; color: #1B2566; background: none; border: none; border-left: 1px solid #1B2566; padding: 10px 18px; cursor: pointer; transition: background .3s; }
-  .switch button[aria-checked="true"] { background: #F1EE2E; }
-  .switch button:hover { background: #F8F39B; }
-  .switch button:focus-visible { outline: 2px solid #1B2566; outline-offset: 2px; }
-  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid #1B2566; font-size: 14px; }
-  @keyframes up { from { opacity: 0; transform: translateY(24px); } }
-  @keyframes line { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-  header, footer { animation: up .9s cubic-bezier(.16,1,.3,1) both; }
-  .card { animation: line .8s cubic-bezier(.77,0,.18,1) both; animation-delay: calc(var(--i) * 110ms + 250ms); }
-  .open > *:not(.bloom) { animation: up .7s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(var(--i) * 110ms + 650ms); }
-  @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } .open { min-height: 0; } }
-  @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { min-height: 100vh; padding: clamp(24px, 4vw, 64px); position: relative; overflow-x: hidden;
+  transition: background-color .6s ease, color .6s ease; }
+.wrap { position: relative; max-width: 1440px; margin: 0 auto; }
+.label { font-weight: 600; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; }
+header { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; transition: background-color .6s ease, color .6s ease, padding .6s cubic-bezier(.77,0,.18,1); }
+h1 { margin: 14px 0 0; }
+.side { display: flex; flex-direction: column; gap: 22px; max-width: 380px; }
+.side p { margin: 0; font-size: 17px; line-height: 1.55; }
+.switch { display: flex; align-items: center; align-self: flex-start; border: 1px solid currentColor; }
+.switch .label { padding: 0 14px; }
+.switch button { font: inherit; font-size: 18px; color: inherit; background: none; border: none; border-left: 1px solid currentColor; padding: 10px 18px; cursor: pointer; transition: background-color .3s, color .3s; }
+.switch button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 40px; }
+.card { display: flex; flex-direction: column; }
+.open { position: relative; flex: 1; display: flex; flex-direction: column; text-decoration: none; color: inherit; outline: none; }
+.thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; }
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .6s ease, transform .8s cubic-bezier(.16,1,.3,1); }
+.open:hover .thumb img, .open:focus-visible .thumb img { transform: scale(1.04); }
+.body { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 22px; flex: 1; }
+.body > * { position: relative; }
+h2 { margin: 0; }
+dl { margin: auto 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+dl div { padding: 10px 0; }
+dl .hero { grid-column: 1 / -1; }
+dd { margin: 6px 0 0; line-height: 1; }
+.cta span { display: inline-block; transition: transform .3s cubic-bezier(.16,1,.3,1); }
+.open:hover .cta span { transform: translateX(8px); }
+.more { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; }
+.more a { font-size: 15px; text-underline-offset: 3px; }
+footer { margin-top: 48px; padding-top: 16px; font-size: 14px; }
+
+/* ================= Biennale ================= */
+body.d-b { background: #E9E5DB; color: #1B2566; font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; }
+body.d-b::before { content: ""; position: absolute; left: 20%; top: -20vh; width: 70vw; height: 70vw; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(241,238,46,.55), rgba(240,218,124,.18) 60%, rgba(233,229,219,0) 90%); }
+.d-b header { padding-bottom: 24px; border-bottom: 1px solid #1B2566; }
+.d-b h1 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(56px, 9vw, 150px); line-height: .86; letter-spacing: -.02em; }
+.d-b h1 em { font-style: italic; }
+.d-b .switch button { font-family: 'Instrument Serif', Georgia, serif; font-size: 22px; }
+.d-b .switch button[aria-checked="true"] { background: #F1EE2E; }
+.d-b .grid { gap: clamp(20px, 2.4vw, 40px); }
+.d-b .card { color: var(--b-ink); }
+.d-b .open { border-top: 1px solid var(--b-ink); padding-top: 22px; }
+.d-b .body { padding: 26px 0 22px; min-height: 420px; }
+.d-b .body::before { content: ""; position: absolute; inset: 0 -14px; background: var(--b-sun); transform: scaleX(0); transform-origin: left; transition: transform .6s cubic-bezier(.77,0,.18,1); }
+.d-b .open:hover .body::before, .d-b .open:focus-visible .body::before { transform: scaleX(1); }
+.d-b .bloom { position: absolute; right: -30%; top: -10%; width: 90%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(var(--b-rgb),.85), rgba(var(--b-rgb),.35) 45%, rgba(var(--b-rgb),0) 88%); transition: opacity .4s; }
+.d-b .open:hover .bloom { opacity: 0; }
+.d-b h2 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(44px, 4.6vw, 78px); line-height: .88; letter-spacing: -.02em; }
+.d-b dl div { border-top: 1px solid color-mix(in srgb, var(--b-ink) 25%, transparent); }
+.d-b dd { font-family: 'Instrument Serif', Georgia, serif; font-size: 36px; }
+.d-b dl .hero dd { font-size: 60px; }
+.d-b .cta { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 28px; }
+.d-b .more { padding-top: 14px; border-top: 1px solid color-mix(in srgb, var(--b-ink) 25%, transparent); }
+.d-b .more a { color: var(--b-ink); }
+.d-b .tn { opacity: 0; } .d-b .tb { opacity: 1; }
+.d-b footer { border-top: 1px solid #1B2566; }
+
+/* ================= Neo Grid ================= */
+body.d-n { background: #E6E7EC; color: #111827; font-family: 'Space Grotesk', Arial, sans-serif; }
+.d-n .label { font-family: 'JetBrains Mono', 'Courier New', monospace; font-weight: 400; letter-spacing: .08em; font-size: 13px; }
+.d-n header { background: #111827; color: #F5F4EF; padding: 32px; }
+.d-n h1 { font-weight: 700; font-size: clamp(44px, 6.4vw, 104px); line-height: .88; letter-spacing: -.045em; text-transform: uppercase; }
+.d-n h1 em { font-style: normal; color: #8FB0E8; }
+.d-n .switch button { font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 700; text-transform: uppercase; font-size: 15px; letter-spacing: .02em; }
+.d-n .switch button[aria-checked="true"] { background: #F5F4EF; color: #111827; }
+.d-n .grid { gap: 12px; margin-top: 12px; }
+.d-n .card { gap: 12px; }
+.d-n .open { gap: 12px; }
+.d-n .body { background: var(--n-ink); color: #F5F4EF; padding: 26px; min-height: 380px; }
+.d-n .body::before { content: ""; position: absolute; inset: 0; background: var(--n-cob); transform: scaleY(0); transform-origin: bottom; transition: transform .5s cubic-bezier(.77,0,.18,1); }
+.d-n .open:hover .body::before, .d-n .open:focus-visible .body::before { transform: scaleY(1); }
+.d-n .body > .label:first-of-type { color: var(--n-sky); }
+.d-n .bloom { display: none; }
+.d-n h2 { font-weight: 700; font-size: clamp(36px, 3.8vw, 60px); line-height: .88; letter-spacing: -.045em; text-transform: uppercase; }
+.d-n dl div { border-top: 1.5px solid rgba(245,244,239,.3); }
+.d-n dd { font-weight: 700; font-size: 30px; letter-spacing: -.03em; text-transform: uppercase; }
+.d-n dl .hero dd { font-size: 52px; color: var(--n-sky); }
+.d-n .open:hover dl .hero dd { color: #F5F4EF; }
+.d-n .cta { font-weight: 700; font-size: 18px; text-transform: uppercase; }
+.d-n .more { background: #F5F4EF; padding: 12px 16px; }
+.d-n .more a { color: var(--n-ink); font-weight: 700; text-decoration: none; border: 1.5px solid var(--n-ink); padding: 5px 10px; font-size: 14px; }
+.d-n .more a:hover { background: var(--n-ink); color: #F5F4EF; }
+.d-n .tn { opacity: 1; } .d-n .tb { opacity: 0; }
+.d-n footer { background: #F5F4EF; padding: 14px 18px; }
+.d-n .open:focus-visible { outline: 3px solid var(--n-sky); outline-offset: 3px; }
+.d-b .open:focus-visible .body { box-shadow: inset 0 0 0 2px var(--b-ink); }
+
+/* entrada da página e troca de visual */
+@keyframes up { from { opacity: 0; transform: translateY(24px); } }
+@keyframes reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+header, footer { animation: up .9s cubic-bezier(.16,1,.3,1) both; }
+.card { animation: reveal .8s cubic-bezier(.77,0,.18,1) both; animation-delay: calc(var(--i) * 110ms + 250ms); }
+body.swap .card { animation: reveal .7s cubic-bezier(.77,0,.18,1) both; animation-delay: calc(var(--i) * 90ms); }
+body.swap .body > *:not(.bloom), body.swap h1 { animation: up .6s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(var(--i, 0) * 90ms + 200ms); }
+@media (max-width: 960px) { .grid { grid-template-columns: 1fr; } .body { min-height: 0 !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
 </style>
 </head>
-<body>
+<body class="d-b">
 <main class="wrap">
   <header>
     <div><span class="label">Edição 2026 · Paraná</span><h1>Panorama<br><em>socioeconômico</em></h1></div>
@@ -74,69 +127,90 @@
     </div>
   </header>
   <section class="grid">
-  <article class="card" style="--sun:#F1EE2E;--rgb:241,238,46;--ink:#1B2566;--i:0">
+  <article class="card" style="--b-sun:#F1EE2E;--b-rgb:241,238,46;--b-ink:#1B2566;--n-ink:#0F2A1D;--n-cob:#1E7046;--n-sky:#9FD1A9;--i:0">
     <a class="open" href="apresentacoes/santa-maria-do-oeste.html" data-b="apresentacoes/santa-maria-do-oeste.html" data-n="apresentacoes/neo-grid/santa-maria-do-oeste.html" aria-label="Abrir a apresentação de Santa Maria do Oeste">
-      <span class="bloom" aria-hidden="true"></span>
-      <span class="label">01 · Região Central do Paraná</span>
-      <h2>Santa Maria<br>do Oeste</h2>
-      <dl>
-        <div><dt class="label">Habitantes · 2026</dt><dd>9.786</dd></div>
-        <div><dt class="label">PIB municipal · 2023</dt><dd>R$ 353 mi</dd></div>
-        <div class="hero"><dt class="label">Valor adicionado · vem da agropecuária</dt><dd>52,2%</dd></div>
-      </dl>
-      <span class="cta">Abrir apresentação <span aria-hidden="true">→</span></span>
+      <span class="thumb">
+        <img class="tb" src="assets/miniaturas/santa-maria-do-oeste-biennale.webp" alt="Capa da apresentação de Santa Maria do Oeste no design Biennale" width="960" height="540">
+        <img class="tn" src="assets/miniaturas/santa-maria-do-oeste-neo-grid.webp" alt="Capa da apresentação de Santa Maria do Oeste no design Neo Grid" width="960" height="540" loading="lazy">
+      </span>
+      <span class="body">
+        <span class="bloom" aria-hidden="true"></span>
+        <span class="label">01 · Região Central do Paraná</span>
+        <h2>Santa Maria<br>do Oeste</h2>
+        <dl>
+          <div><dt class="label">Habitantes · 2026</dt><dd>9.786</dd></div>
+          <div><dt class="label">PIB municipal · 2023</dt><dd>R$ 353 mi</dd></div>
+          <div class="hero"><dt class="label">Valor adicionado · vem da agropecuária</dt><dd>52,2%</dd></div>
+        </dl>
+        <span class="cta">Abrir apresentação <span aria-hidden="true">→</span></span>
+      </span>
     </a>
     <p class="more"><span class="label">PDF</span>
       <a href="pdf/santa-maria-do-oeste-a4-paisagem.pdf" data-b="pdf/santa-maria-do-oeste-a4-paisagem.pdf" data-n="pdf/neo-grid/santa-maria-do-oeste-a4-paisagem.pdf">A4 paisagem</a>
       <a href="pdf/santa-maria-do-oeste-a4-vertical.pdf" data-b="pdf/santa-maria-do-oeste-a4-vertical.pdf" data-n="pdf/neo-grid/santa-maria-do-oeste-a4-vertical.pdf">A4 vertical</a></p>
   </article>
-  <article class="card" style="--sun:#8CC4F2;--rgb:140,196,242;--ink:#122A5E;--i:1">
+  <article class="card" style="--b-sun:#8CC4F2;--b-rgb:140,196,242;--b-ink:#122A5E;--n-ink:#0E1B3D;--n-cob:#2340B8;--n-sky:#8FB0E8;--i:1">
     <a class="open" href="apresentacoes/ortigueira.html" data-b="apresentacoes/ortigueira.html" data-n="apresentacoes/neo-grid/ortigueira.html" aria-label="Abrir a apresentação de Ortigueira">
-      <span class="bloom" aria-hidden="true"></span>
-      <span class="label">02 · Campos Gerais · Paraná</span>
-      <h2>Ortigueira</h2>
-      <dl>
-        <div><dt class="label">Habitantes · 2026</dt><dd>24.808</dd></div>
-        <div><dt class="label">PIB municipal · 2023</dt><dd>R$ 3,6 bi</dd></div>
-        <div class="hero"><dt class="label">PIB per capita · do Paraná</dt><dd>4º</dd></div>
-      </dl>
-      <span class="cta">Abrir apresentação <span aria-hidden="true">→</span></span>
+      <span class="thumb">
+        <img class="tb" src="assets/miniaturas/ortigueira-biennale.webp" alt="Capa da apresentação de Ortigueira no design Biennale" width="960" height="540">
+        <img class="tn" src="assets/miniaturas/ortigueira-neo-grid.webp" alt="Capa da apresentação de Ortigueira no design Neo Grid" width="960" height="540" loading="lazy">
+      </span>
+      <span class="body">
+        <span class="bloom" aria-hidden="true"></span>
+        <span class="label">02 · Campos Gerais · Paraná</span>
+        <h2>Ortigueira</h2>
+        <dl>
+          <div><dt class="label">Habitantes · 2026</dt><dd>24.808</dd></div>
+          <div><dt class="label">PIB municipal · 2023</dt><dd>R$ 3,6 bi</dd></div>
+          <div class="hero"><dt class="label">PIB per capita · do Paraná</dt><dd>4º</dd></div>
+        </dl>
+        <span class="cta">Abrir apresentação <span aria-hidden="true">→</span></span>
+      </span>
     </a>
     <p class="more"><span class="label">PDF</span>
       <a href="pdf/ortigueira-a4-paisagem.pdf" data-b="pdf/ortigueira-a4-paisagem.pdf" data-n="pdf/neo-grid/ortigueira-a4-paisagem.pdf">A4 paisagem</a>
       <a href="pdf/ortigueira-a4-vertical.pdf" data-b="pdf/ortigueira-a4-vertical.pdf" data-n="pdf/neo-grid/ortigueira-a4-vertical.pdf">A4 vertical</a></p>
   </article>
-  <article class="card" style="--sun:#F5A048;--rgb:245,160,72;--ink:#3A1A0C;--i:2">
+  <article class="card" style="--b-sun:#F5A048;--b-rgb:245,160,72;--b-ink:#3A1A0C;--n-ink:#3A1606;--n-cob:#B13A0A;--n-sky:#F5B07A;--i:2">
     <a class="open" href="apresentacoes/rio-branco-do-sul.html" data-b="apresentacoes/rio-branco-do-sul.html" data-n="apresentacoes/neo-grid/rio-branco-do-sul.html" aria-label="Abrir a apresentação de Rio Branco do Sul">
-      <span class="bloom" aria-hidden="true"></span>
-      <span class="label">03 · Região Metropolitana de Curitiba</span>
-      <h2>Rio Branco<br>do Sul</h2>
-      <dl>
-        <div><dt class="label">Habitantes · 2026</dt><dd>40.745</dd></div>
-        <div><dt class="label">PIB municipal · 2023</dt><dd>R$ 1,9 bi</dd></div>
-        <div class="hero"><dt class="label">Novos empregos · formais em 2026</dt><dd>+502</dd></div>
-      </dl>
-      <span class="cta">Abrir apresentação <span aria-hidden="true">→</span></span>
+      <span class="thumb">
+        <img class="tb" src="assets/miniaturas/rio-branco-do-sul-biennale.webp" alt="Capa da apresentação de Rio Branco do Sul no design Biennale" width="960" height="540">
+        <img class="tn" src="assets/miniaturas/rio-branco-do-sul-neo-grid.webp" alt="Capa da apresentação de Rio Branco do Sul no design Neo Grid" width="960" height="540" loading="lazy">
+      </span>
+      <span class="body">
+        <span class="bloom" aria-hidden="true"></span>
+        <span class="label">03 · Região Metropolitana de Curitiba</span>
+        <h2>Rio Branco<br>do Sul</h2>
+        <dl>
+          <div><dt class="label">Habitantes · 2026</dt><dd>40.745</dd></div>
+          <div><dt class="label">PIB municipal · 2023</dt><dd>R$ 1,9 bi</dd></div>
+          <div class="hero"><dt class="label">Novos empregos · formais em 2026</dt><dd>+502</dd></div>
+        </dl>
+        <span class="cta">Abrir apresentação <span aria-hidden="true">→</span></span>
+      </span>
     </a>
     <p class="more"><span class="label">PDF</span>
       <a href="pdf/rio-branco-do-sul-a4-paisagem.pdf" data-b="pdf/rio-branco-do-sul-a4-paisagem.pdf" data-n="pdf/neo-grid/rio-branco-do-sul-a4-paisagem.pdf">A4 paisagem</a>
       <a href="pdf/rio-branco-do-sul-a4-vertical.pdf" data-b="pdf/rio-branco-do-sul-a4-vertical.pdf" data-n="pdf/neo-grid/rio-branco-do-sul-a4-vertical.pdf">A4 vertical</a></p>
   </article>
   </section>
-  <footer class="label">Nas apresentações: setas, rolagem, clique ou toque · G visão geral · F tela cheia</footer>
+  <footer class="label">Nas apresentações: setas, rolagem, clique ou toque · G visão geral · F tela cheia · botão Design troca o visual</footer>
 </main>
 <script>
-  // Troca o design de todas as apresentações e PDFs do menu; lembra a escolha neste navegador.
+  // Troca o visual do menu, as miniaturas e os links (apresentações e PDFs); lembra a escolha neste navegador.
   (() => {
     const btns = [...document.querySelectorAll('.switch button')];
-    function set(d) {
+    function set(d, animate) {
+      document.body.classList.toggle('d-b', d === 'b');
+      document.body.classList.toggle('d-n', d === 'n');
       btns.forEach(b => b.setAttribute('aria-checked', String(b.dataset.d === d)));
       document.querySelectorAll('[data-b]').forEach(a => { a.href = d === 'n' ? a.dataset.n : a.dataset.b; });
       try { localStorage.setItem('design', d); } catch (e) {}
+      if (animate) { document.body.classList.remove('swap'); void document.body.offsetWidth; document.body.classList.add('swap'); }
     }
-    btns.forEach(b => b.addEventListener('click', () => set(b.dataset.d)));
+    btns.forEach(b => b.addEventListener('click', () => set(b.dataset.d, true)));
     let d = 'b'; try { d = localStorage.getItem('design') || 'b'; } catch (e) {}
-    set(d);
+    set(d, false);
   })();
 </script>
 </body>
