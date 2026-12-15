@@ -110,6 +110,8 @@ header, footer { animation: up .9s cubic-bezier(.16,1,.3,1) both; }
 body.swap .card { animation: reveal .7s cubic-bezier(.77,0,.18,1) both; animation-delay: calc(var(--i) * 90ms); }
 body.swap .body > *:not(.bloom), body.swap h1 { animation: up .6s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(var(--i, 0) * 90ms + 200ms); }
 @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } .body { min-height: 0 !important; } }
+.k-touch { display: none; }
+@media (hover: none), (pointer: coarse) { .k-desk { display: none; } .k-touch { display: inline; } }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
 </style>
 </head>
@@ -194,7 +196,7 @@ body.swap .body > *:not(.bloom), body.swap h1 { animation: up .6s cubic-bezier(.
       <a href="pdf/rio-branco-do-sul-a4-vertical.pdf" data-b="pdf/rio-branco-do-sul-a4-vertical.pdf" data-n="pdf/neo-grid/rio-branco-do-sul-a4-vertical.pdf">A4 vertical</a></p>
   </article>
   </section>
-  <footer class="label">Nas apresentações: setas, rolagem, clique ou toque · G visão geral · F tela cheia · botão Design troca o visual</footer>
+  <footer class="label"><span class="k-desk">Nas apresentações: setas, rolagem, clique ou toque · G visão geral · F tela cheia · botão Design troca o visual</span><span class="k-touch">No celular: deslize para trocar de slide · gire o aparelho para ver maior · Design troca o visual · o PDF A4 vertical é o mais fácil de ler</span></footer>
 </main>
 <script>
   // Troca o visual do menu, as miniaturas e os links (apresentações e PDFs); lembra a escolha neste navegador.

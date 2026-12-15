@@ -76,8 +76,49 @@ body.grid .overview { display: grid; } body.grid .stage, body.grid .hint { displ
 @media (prefers-reduced-motion: reduce) { .slide * { animation: none !important; transition: none !important; } }
 
 :root{--sun:#F1EE2E;--sun-rgb:241,238,46;--haze-rgb:240,218,124;--ink:#1B2566;--ember-rgb:226,107,74;--stage:#14193F}
+:root{--mob-fg:#E9E5DB;--mob-bg:var(--stage);--mob-line:rgba(233,229,219,.25);--mob-font:'Archivo',system-ui,sans-serif}
+/* ---------- celular e tablet ---------- */
+.mob-top, .mob-bot, .mob-card { display: none; }
+@media (hover: none), (pointer: coarse) {
+  .hint { display: none !important; }
+  .ctl { opacity: 1 !important; right: max(10px, env(safe-area-inset-right)); bottom: max(10px, env(safe-area-inset-bottom)); gap: 6px; }
+  .ctl button, .ctl a { min-height: 40px; padding: 10px 13px; font-size: 13px; display: inline-flex; align-items: center; }
+  .ctl #b-grid { display: none; }
+  .overview { padding: 16px; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .thumb { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .thumb .slide { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+}
+@media ((hover: none) or (pointer: coarse)) and (orientation: landscape) and (max-height: 560px) {
+  /* celular deitado: controles numa coluna estreita na margem direita, fora do slide */
+  .ctl { flex-direction: column; width: 62px; right: max(6px, env(safe-area-inset-right)); bottom: 8px; gap: 5px; }
+  .ctl button, .ctl a { min-height: 34px; padding: 6px 4px; font-size: 11px; line-height: 1.15; justify-content: center; text-align: center; white-space: normal; }
+}
+@media (orientation: portrait) and (max-width: 900px) {
+  html, body { overflow: hidden; }
+  .stage { top: calc(env(safe-area-inset-top) + 64px + 28.125vw) !important; }
+  .ctl, .progress, .secbar { display: none !important; }
+  .mob-top { display: flex; position: fixed; top: env(safe-area-inset-top); left: 0; right: 0; height: 56px; z-index: 8;
+    align-items: center; justify-content: space-between; gap: 8px; padding: 0 14px; color: var(--mob-fg); background: var(--mob-bg);
+    border-bottom: 1px solid var(--mob-line); font: 500 14px/1.2 var(--mob-font); }
+  .mob-top b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .mob-top nav { display: flex; gap: 6px; flex: none; }
+  .mob-top a, .mob-top button, .mob-bot button { font: inherit; color: inherit; background: none; border: 1px solid var(--mob-line);
+    min-height: 38px; padding: 0 11px; display: inline-flex; align-items: center; text-decoration: none; cursor: pointer; }
+  .mob-bot { display: grid; position: fixed; left: 0; right: 0; z-index: 6; top: calc(env(safe-area-inset-top) + 76px + 56.25vw);
+    grid-template-columns: 56px 1fr 56px; gap: 10px; padding: 0 14px; color: var(--mob-fg); font: 500 14px/1.25 var(--mob-font); }
+  .mob-bot button { justify-content: center; min-height: 52px; font-size: 22px; }
+  .mob-bot p { align-self: center; text-align: center; }
+  .mob-bot p span { display: block; opacity: .6; font-size: 12px; letter-spacing: .08em; margin-bottom: 3px; }
+  .mob-card { display: block; position: fixed; left: 14px; right: 14px; z-index: 6; top: calc(env(safe-area-inset-top) + 152px + 56.25vw);
+    padding: 16px; color: var(--mob-fg); border: 1px solid var(--mob-line); font: 400 15px/1.45 var(--mob-font); }
+  .mob-card svg { display: block; margin-bottom: 10px; }
+  .mob-card a { display: inline-block; margin-top: 12px; color: inherit; font-weight: 600; }
+  body.grid .mob-bot, body.grid .mob-card { display: none; }
+  body.grid .overview { top: calc(env(safe-area-inset-top) + 56px); }
+}
+@media (orientation: portrait) and (max-width: 900px) and (max-height: 560px) { .mob-card { display: none; } }
 </style></head>
-<body>
+<body data-mob-name="Santa Maria do Oeste" data-mob-pdf="../pdf/santa-maria-do-oeste-a4-vertical.pdf">
 <main class="stage" aria-label="Apresentação: Panorama Socioeconômico 2026 — Santa Maria do Oeste"><section class="slide" data-kind="cover" data-label="Capa" aria-label="Capa">
 <div class="tiles"><div class="tile" style="grid-column:1 / 2;grid-row:1 / 3;opacity:0.5"></div><div class="tile" style="grid-column:4 / 5;grid-row:1 / 2;opacity:0.35"></div><div class="tile" style="grid-column:3 / 5;grid-row:6 / 9;opacity:0.45"></div><div class="tile" style="grid-column:1 / 2;grid-row:7 / 9;opacity:0.3"></div></div>
 <div class="bloom" style="left:560px;top:120px;width:980px;height:900px;--d:0"></div><div class="ember" style="left:1500px;top:-160px;width:640px;height:640px"></div>
@@ -406,6 +447,59 @@ body.grid .overview { display: grid; } body.grid .stage, body.grid .hint { displ
   fit();
   let h = NaN; try { h = parseInt(location.hash.slice(1)); } catch (e) {}
   go(isNaN(h) ? 0 : h - 1, false);
+})();
+</script><script>
+(() => {
+  const stage = document.querySelector('.stage'); if (!stage) return;
+  const touch = matchMedia('(hover: none), (pointer: coarse)');
+  const slides = [...stage.querySelectorAll('.slide')];
+  const btn = id => document.getElementById(id);
+  const P = document.body.dataset;
+  // barra do alto: nome do município + Menu · Design · Slides (copiados da barra de controles)
+  const top = document.createElement('div'); top.className = 'mob-top';
+  const nav = document.createElement('nav');
+  document.querySelectorAll('.ctl a').forEach(a => {
+    const c = a.cloneNode(true); c.textContent = a.textContent.replace('Design: ', '');
+    if (a.classList.contains('design')) c.setAttribute('aria-label', a.textContent);
+    nav.appendChild(c);
+  });
+  const g = document.createElement('button'); g.type = 'button'; g.textContent = 'Slides'; g.setAttribute('aria-label', 'Visão geral dos slides');
+  g.onclick = () => { btn('b-grid').click(); requestAnimationFrame(() => dispatchEvent(new Event('resize'))); }; nav.appendChild(g);
+  top.innerHTML = `<b>${P.mobName || ''}</b>`; top.appendChild(nav);
+  // barra de baixo: anterior · contador · próximo
+  const bot = document.createElement('div'); bot.className = 'mob-bot';
+  bot.innerHTML = '<button type="button" aria-label="Slide anterior">←</button><p aria-live="polite"></p><button type="button" aria-label="Próximo slide">→</button>';
+  const [bp, lab, bn] = [bot.children[0], bot.children[1], bot.children[2]];
+  bp.onclick = () => btn('b-prev').click(); bn.onclick = () => btn('b-next').click();
+  // aviso para girar o aparelho, com o PDF vertical para leitura
+  const card = document.createElement('div'); card.className = 'mob-card';
+  card.innerHTML = '<svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="10" y="3" width="14" height="24" rx="2"/><path d="M5 22a12 12 0 0 0 9 9M29 12a12 12 0 0 0-9-9"/><path d="M5 27v-5h5M29 7v5h-5"/></svg>'
+    + 'Gire o celular para ver a apresentação maior. Deslize para os lados para trocar de slide.'
+    + (P.mobPdf ? `<br><a href="${P.mobPdf}">Ler em A4 vertical (PDF) →</a>` : '');
+  document.body.append(top, bot, card);
+  const upd = () => {
+    const i = slides.findIndex(s => s.classList.contains('is-active'));
+    if (i < 0) return;
+    const l = slides[i].dataset.label || '';
+    lab.innerHTML = `<span>${String(i + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}</span>${l}`;
+    bp.disabled = i === 0; bn.disabled = i === slides.length - 1;
+    bp.style.opacity = i === 0 ? .35 : 1; bn.style.opacity = i === slides.length - 1 ? .35 : 1;
+  };
+  new MutationObserver(upd).observe(stage, { subtree: true, attributes: true, attributeFilter: ['class'] }); upd();
+  // toque no terço esquerdo do slide volta um slide (o resto avança, como no computador)
+  addEventListener('click', ev => {
+    if (!touch.matches || !stage.contains(ev.target) || ev.target.closest('button, a')) return;
+    if (ev.clientX < innerWidth / 3) { ev.stopPropagation(); btn('b-prev').click(); }
+  }, true);
+  // tela cheia: some onde o navegador não oferece (iPhone); deitado, tenta travar a orientação
+  if (!document.fullscreenEnabled && btn('b-fs')) btn('b-fs').style.display = 'none';
+  if (touch.matches) {   // rótulos curtos nos controles
+    if (btn('b-fs')) btn('b-fs').textContent = 'Tela cheia';
+    document.querySelectorAll('.ctl a.design').forEach(a => { a.textContent = a.textContent.replace('Design: ', ''); });
+  }
+  document.addEventListener('fullscreenchange', () => {
+    try { if (document.fullscreenElement && screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {}); } catch (e) {}
+  });
 })();
 </script>
 </body></html>
